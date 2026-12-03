@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Chá de Casa Nova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caloroso e direto, como um convite entre amigos.
+   IDEA: a planta baixa da casa — cada cômodo é uma gaveta de presentes.
+   PICTURE: planta da casa em paredes grossas, com quanto de cada cômodo já foi escolhido.
+   COLOUR and TYPE: amarelo-sol dominante, tinta quase preta, cobalto de destaque; Syne + Figtree.
+   LAYOUT: título curto, planta, lista por cômodo, Pix ao final; uma coluna no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14151b);--ink:light-dark(#17161a,#f3f1ea);--mute:light-dark(#5f5b66,#a9a6b2);--sun:light-dark(#ffcf4a,#e0ae2a);--sunsoft:light-dark(#fff4cf,#2a2618);--blue:light-dark(#2140d8,#8ea2ff);--line:light-dark(#17161a,#e9e5d8);--card:light-dark(#fff,#1c1d25);--rule:light-dark(#e7e3d6,#33343f);--ok:light-dark(#1f7a4d,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Figtree,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea{font:inherit;font-size:16px}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sun);color:#17161a;padding-bottom:clamp(36px,5vw,72px)}
+.hero .top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:800;max-width:16ch}
+.hero p{max-width:58ch;margin:12px 0 0;font-size:17px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn{background:#17161a;color:#fff;border-color:#17161a}.hero .btn.ghost{background:transparent;color:#17161a}
+.plan{display:grid;gap:0;border:6px solid #17161a;background:#fffdf3;grid-template-columns:1.3fr 1fr .8fr;grid-template-areas:"sala cozinha lavanderia" "quarto quarto banheiro";box-shadow:10px 10px 0 rgba(0,0,0,.14)}
+.room{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding:18px 18px 16px;min-height:150px;border:3px solid #17161a;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#17161a}
+.room:hover,.room:focus-visible{background:#fff1bf}.room:focus-visible{outline:3px solid #2140d8;outline-offset:-6px}
+.room::after{content:"";position:absolute;background:#fffdf3;width:46px;height:6px;bottom:-4px;left:22px}
+.room b{font-family:Syne,sans-serif;font-size:22px}.room small{font-size:14px;color:#4a4652}
+.room>span{display:flex;flex-direction:column;gap:6px}.room .bar{display:block;width:100%;height:8px;background:#ece6cf;border-radius:4px;overflow:hidden}.room .bar i{display:block;height:100%;width:0;background:#2140d8;transition:width .6s ease}
+@media(max-width:600px){.plan{grid-template-columns:1fr 1fr;grid-template-areas:"sala cozinha" "quarto quarto" "banheiro lavanderia"}.room{min-height:118px;padding:14px}.room b{font-size:19px}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 id="titulo">Chá de Casa Nova</h1>
+        <p id="mensagem">Estamos montando nosso cantinho e preparamos uma lista só com o essencial de cada cômodo. Escolha um presente e reserve para ninguém repetir — ou, se preferir, contribua por Pix.</p>
+      </div>
+      <div class="cta"><a class="btn" href="#lista" style="text-decoration:none;display:inline-flex;align-items:center">Escolher presente</a><a class="btn ghost" href="#pix" style="text-decoration:none;display:inline-flex;align-items:center">Presentear com Pix</a></div>
+    </div>
+    <nav class="plan" id="plan" aria-label="Cômodos da casa"></nav>
+  </div>
+</header>
+
+<style>
+.status{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.note{margin:20px 0 0;padding:12px 16px;border-radius:12px;background:var(--sunsoft);font-size:15px}
+.note:empty{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--rule);background:transparent;color:var(--ink);font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.search{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink);width:min(320px,100%)}
+.sec{margin-top:40px}.sec h2{font-size:32px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.sec h2 span{font:600 15px Figtree,sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:16px}
+.item{background:var(--card);border:2px solid var(--rule);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.item h3{font:700 17px/1.3 Figtree,sans-serif}.item p{margin:0;color:var(--mute);font-size:14px}
+.item .who{font-size:14px;font-weight:600}
+.item.taken{opacity:.62;background:transparent}.item.taken h3{text-decoration:line-through}
+.item.mine{border-color:var(--blue);opacity:1}.item.mine .who{color:var(--blue)}
+.item .act{display:flex;gap:8px;flex-wrap:wrap}.item .btn{padding:8px 16px}
+.empty{color:var(--mute);padding:24px 0}
+</style>
+<style>
+.bloq{display:none}body.locked .bloq{display:block}
+body.locked #lista,body.locked #pix,body.locked #plan,body.locked .cta,body.locked #aviso{display:none}
+.bloq .wrap{max-width:1240px}.bloq p{max-width:58ch}.bloq h2{font-size:32px;margin-bottom:10px}
+</style>
+<section class="band bloq" id="bloqueio"><div class="wrap"><h2>Este convite é privado</h2><p id="bloqTexto">Abra a página pelo link que você recebeu dos anfitriões. Sem ele, a lista não é exibida.</p></div></section>
+<p class="status note" id="aviso" role="status">Carregando reservas…</p>
+<main class="band" id="lista">
+  <div class="wrap">
+    <div class="tools">
+      <div class="chips" role="group" aria-label="Filtrar">
+        <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="livres" aria-pressed="false">Disponíveis</button>
+        <button class="chip" data-f="meus" aria-pressed="false">Meus presentes</button>
+      </div>
+      <input class="search" id="busca" type="search" placeholder="Buscar item…" aria-label="Buscar item">
+    </div>
+    <div id="secoes"></div>
+  </div>
+</main>
+
+<style>
+.pix{background:var(--sunsoft)}
+.pixbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.pix h2{font-size:clamp(30px,4vw,44px)}
+.vals{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-weight:600;font-size:15px}
+.field input,.field textarea{min-height:44px;padding:10px 12px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink);width:100%}
+.qr{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#17161a}
+.qr #qrcode{width:220px;height:220px;display:grid;place-items:center}.qr #qrcode img,.qr #qrcode canvas{width:220px!important;height:220px!important}
+.qr .big{font:800 clamp(28px,4vw,40px)/1 Syne,sans-serif;white-space:nowrap}
+.copy{display:flex;gap:8px;width:100%}.copy input{flex:1;min-height:44px;padding:8px 10px;border-radius:10px;border:2px solid #d9d4c4;font-size:14px;color:#17161a;background:#faf8f1}
+@media(max-width:760px){.pixbox{grid-template-columns:1fr}}
+</style>
+<section class="band pix" id="pix">
+  <div class="wrap pixbox">
+    <div>
+      <h2>Prefere dar em dinheiro?</h2>
+      <p>Escolha um valor, aponte a câmera do app do banco para o QR Code ou use o Pix copia e cola. Depois, se quiser, registre a contribuição para os anfitriões saberem que veio de você.</p>
+      <div class="vals" id="vals"></div>
+      <div class="field"><label for="valor">Outro valor (R$)</label><input id="valor" inputmode="decimal" placeholder="Ex.: 75,00"></div>
+      <div class="field"><label for="nomePix">Seu nome</label><input id="nomePix" maxlength="80" autocomplete="name"></div>
+      <div class="field"><label for="recadoPix">Recado (opcional)</label><textarea id="recadoPix" rows="2" placeholder="Felicidades no novo lar!"></textarea></div>
+      <button class="btn" id="registrarPix">Já enviei, registrar contribuição</button>
+      <p class="note" id="pixMeu"></p>
+    </div>
+    <div class="qr" aria-live="polite">
+      <div class="big" id="pixValor">Valor livre</div>
+      <div id="qrcode"></div>
+      <div style="font-size:14px;text-align:center" id="pixPara"></div>
+      <div class="copy"><input id="pixCode" readonly aria-label="Pix copia e cola"><button class="btn" id="copiar">Copiar</button></div>
+      <small id="pixChaveTxt" style="font-size:13px;text-align:center"></small>
+    </div>
+  </div>
+</section>
+
+<style>
+.admin{border-top:2px solid var(--rule)}.admin[hidden]{display:none}
+.admin h2{font-size:32px}.admin .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:16px}
+.admin table{width:100%;border-collapse:collapse;font-size:15px}.admin td,.admin th{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.admin td.num{text-align:right;white-space:nowrap}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+dialog{border:2px solid var(--line);border-radius:20px;padding:24px;max-width:min(440px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,10,20,.45)}dialog h3{font-size:24px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+</style>
+<section class="band admin" id="admin" hidden>
+  <div class="wrap">
+    <h2>Painel dos anfitriões</h2>
+    <p style="color:var(--mute)">Só aparece no seu link de anfitrião. Os convidados veem apenas “Já escolhido”, sem o nome de quem reservou.</p>
+    <div class="field" style="max-width:720px"><label for="linkConvite">Link para enviar aos convidados</label><div class="copy"><input id="linkConvite" readonly style="background:var(--card);color:var(--ink);border-color:var(--rule)"><button class="btn" id="copiarLink" type="button">Copiar link</button></div></div>
+    <div class="cols">
+      <form id="cfgForm">
+        <h3 style="font-size:20px">Página e Pix</h3>
+        <div class="field"><label for="cTitulo">Título</label><input id="cTitulo" maxlength="80"></div>
+        <div class="field"><label for="cMsg">Mensagem de boas-vindas</label><textarea id="cMsg" rows="3" maxlength="400"></textarea></div>
+        <div class="field"><label for="cChave">Chave Pix (CPF, e-mail, celular com +55 ou aleatória)</label><input id="cChave" maxlength="77" autocomplete="off"></div>
+        <div class="field"><label for="cNome">Nome do recebedor</label><input id="cNome" maxlength="25"></div>
+        <div class="field"><label for="cCidade">Cidade</label><input id="cCidade" maxlength="15"></div>
+        <button class="btn" type="submit">Salvar</button>
+      </form>
+      <div>
+        <h3 style="font-size:20px">Reservas</h3>
+        <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Quem</th><th></th></tr></thead><tbody id="tReservas"></tbody></table></div>
+        <h3 style="font-size:20px;margin-top:24px">Contribuições Pix registradas</h3>
+        <div class="scroll"><table class="stack"><thead><tr><th>Quem</th><th>Valor</th><th>Recado</th></tr></thead><tbody id="tPix"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>Ao reservar ou registrar um Pix, seu nome fica visível apenas para os anfitriões.</footer>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <h3 id="dlgTitulo">Reservar presente</h3>
+    <p id="dlgTexto" style="margin:0 0 8px;color:var(--mute)"></p>
+    <div class="field"><label for="dlgNome">Seu nome</label><input id="dlgNome" maxlength="80" autocomplete="name" required></div>
+    <div class="field"><label for="dlgRecado">Recado para os anfitriões (opcional)</label><textarea id="dlgRecado" rows="3" maxlength="300"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn ghost" value="cancel" type="submit">Voltar</button>
+      <button class="btn" value="ok" type="submit" id="dlgOk">Confirmar reserva</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
