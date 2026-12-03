@@ -38,6 +38,17 @@ O site no GitHub Pages é público, então o acesso é protegido por **códigos 
 - `config.js` — URL e chave pública do Supabase
 - `supabase/setup.sql` — tabelas, regras de acesso e funções
 
+## Pix
+
+- Valores sugeridos: R$ 100, 150, 200 e 300 (array `VALS` em `app.js`).
+- Outro valor: mínimo de R$ 100 (`MIN_PIX`); abaixo disso o QR Code não é gerado.
+
+## Comprar online
+
+Ao escolher um item (e depois, no card do item reservado), aparece a etiqueta **Comprar online** com um link de sugestão.
+Por padrão o link abre uma busca no Google Shopping com o nome do item (termos ajustados no objeto `BUSCA`).
+Para apontar para um produto específico, adicione a URL em `LINKS`, por exemplo `LINKS.panelas = 'https://...'`.
+
 ## Personalizar a lista
 
 Edite o array `ROOMS` em `app.js`. Cada item é `['id-unico', 'Nome', 'detalhe opcional']`; o id usa só letras minúsculas, números e hífen.

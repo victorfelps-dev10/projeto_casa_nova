@@ -24,7 +24,17 @@ const ROOMS=[
   ['maquina','Máquina de lavar roupa',''],['varal','Varal','De chão ou de teto'],['prendedores','Prendedores','Kit com 24 ou mais'],
   ['ferro','Ferro de passar',''],['tabua','Tábua de passar',''],['balde','Balde e bacia',''],['vassoura','Vassoura, rodo e pá',''],['mop','Mop ou esfregão','']]}
 ];
-const VALS=[50,100,150,200,300];
+const VALS=[100,150,200,300];
+const MIN_PIX=100; // valor mínimo do Pix, em reais
+// Link de "Comprar online": por padrão abre uma busca no Google Shopping com o nome do item.
+// Para sugerir um produto específico, coloque a URL em LINKS, ex.: LINKS.panelas='https://...'
+const LINKS={};
+// Termos de busca mais precisos para alguns itens
+const BUSCA={'utensilios':'kit utensílios de cozinha','kit-banheiro':'kit acessórios banheiro','organizador':'prateleira organizador banheiro',
+  'mesa':'mesa de jantar 4 cadeiras','cortina-sala':'cortina para sala','tapete-sala':'tapete para sala','lencol':'jogo de lençol casal',
+  'travesseiros':'kit 2 travesseiros','edredom':'edredom casal','prendedores':'prendedor de roupa','balde':'balde e bacia',
+  'lixeira-coz':'lixeira cozinha pedal','lixeira-ban':'lixeira banheiro com tampa','vassoura':'kit vassoura rodo pá','facas':'jogo de facas com tábua de corte'};
+const linkCompra=id=>{const l=LINKS[id];return l&&/^https:\/\//.test(l)?l:'https://www.google.com/search?tbm=shop&q='+encodeURIComponent(BUSCA[id]||ITEM[id].nome)};
 
 /* ======================= Utilidades ======================= */
 const ITEM={};ROOMS.forEach(r=>r.itens.forEach(([id,n,d])=>ITEM[id]={id,nome:n,dica:d,room:r.id}));
@@ -47,7 +57,7 @@ async function rpc(fn,args){
 }
 
 /* ======================= Estado ======================= */
-let codigo=null,adminCode=null,owner=false,loaded=false,filtro='todos',busca='',pendingId=null,valorPix=0,qr=null;
+let codigo=null,adminCode=null,owner=false,loaded=false,filtro='todos',busca='',pendingId=null,valorPix=VALS[0],qr=null;
 let cfg={},reservados=new Set(),adminRes={},adminPix=[],codigoConvidado='';
 let minhas=store.get('minhas',{}); // item -> token
 
@@ -66,7 +76,7 @@ function render(){
       el.classList.toggle('taken',t&&!mine);el.classList.toggle('mine',mine);
       const who=el.querySelector('.who'),act=el.querySelector('.act');
       who.textContent=mine?'Você vai dar este presente':t?(owner&&adminRes[id]?'Escolhido por '+adminRes[id].convidado:'Já escolhido'):'';
-      act.innerHTML=mine?`<button class="btn ghost" data-acao="cancelar" data-id="${id}">Desistir</button>`:
+      act.innerHTML=mine?`<span class="buy"><span class="tag">Comprar online</span><a href="${esc(linkCompra(id))}" target="_blank" rel="noopener noreferrer">Ver sugestão de loja</a></span><button class="btn ghost" data-acao="cancelar" data-id="${id}">Desistir</button>`:
         t?(owner?`<button class="btn ghost" data-acao="liberar" data-id="${id}">Liberar item</button>`:''):
         `<button class="btn" data-acao="reservar" data-id="${id}" ${loaded?'':'disabled'}>Quero dar este</button>`;
       const txt=(ITEM[id].nome+' '+ITEM[id].dica).toLowerCase();
@@ -87,7 +97,7 @@ function render(){
 /* ======================= Ações ======================= */
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-acao]');if(!b)return;const id=b.dataset.id,it=ITEM[id];
-  if(b.dataset.acao==='reservar'){pendingId=id;$('dlgTitulo').textContent=it.nome;$('dlgTexto').textContent='Ao confirmar, este item some da lista para os outros convidados.';$('dlgNome').value=store.get('nome','');$('dlgRecado').value='';$('dlg').showModal()}
+  if(b.dataset.acao==='reservar'){pendingId=id;$('dlgTitulo').textContent=it.nome;$('dlgTexto').textContent='Ao confirmar, este item some da lista para os outros convidados.';$('dlgLink').href=linkCompra(id);$('dlgNome').value=store.get('nome','');$('dlgRecado').value='';$('dlg').showModal()}
   if(b.dataset.acao==='cancelar'){
     b.disabled=true;
     try{const r=await rpc('desistir',{p_codigo:codigo,p_item:id,p_token:minhas[id]});delete minhas[id];store.set('minhas',minhas);toast(r.ok?'Reserva desfeita.':'Esta reserva já não estava mais ativa.');await carregar()}
@@ -112,9 +122,16 @@ $('dlg').addEventListener('close',async()=>{
 });
 
 /* ======================= Pix ======================= */
-$('vals').innerHTML=VALS.map(v=>`<button class="chip" data-v="${v}" aria-pressed="false">${brl(v)}</button>`).join('')+'<button class="chip" data-v="0" aria-pressed="true">Valor livre</button>';
-$('vals').addEventListener('click',e=>{const c=e.target.closest('[data-v]');if(!c)return;valorPix=+c.dataset.v;$('valor').value='';marcarVal();pixRender()});
-$('valor').addEventListener('input',()=>{const v=parseFloat($('valor').value.replace(/\./g,'').replace(',','.'));valorPix=v>0&&v<1e5?Math.round(v*100)/100:0;marcarVal();pixRender()});
+$('vals').innerHTML=VALS.map(v=>`<button class="chip" data-v="${v}" aria-pressed="${v===valorPix}">${brl(v)}</button>`).join('');
+$('vals').addEventListener('click',e=>{const c=e.target.closest('[data-v]');if(!c)return;valorPix=+c.dataset.v;$('valor').value='';$('valorErro').textContent='';marcarVal();pixRender()});
+$('valor').addEventListener('input',()=>{
+  const t=$('valor').value.trim();
+  if(!t){valorPix=VALS[0];$('valorErro').textContent='';marcarVal();pixRender();return}
+  const v=parseFloat(t.replace(/\./g,'').replace(',','.'));
+  valorPix=v>=MIN_PIX&&v<1e5?Math.round(v*100)/100:0;
+  $('valorErro').textContent=valorPix?'':'O valor mínimo é '+brl(MIN_PIX)+'.';
+  marcarVal();pixRender();
+});
 function marcarVal(){const livre=!!$('valor').value;document.querySelectorAll('#vals .chip').forEach(c=>c.setAttribute('aria-pressed',livre?false:+c.dataset.v===valorPix))}
 const norm=(s,n)=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim().slice(0,n);
 const tlv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
@@ -127,7 +144,8 @@ function pixPayload(chave,nomeR,cidade,valor){
 }
 function pixRender(){
   const chave=String(cfg.pix_chave||'').trim();
-  $('pixValor').textContent=valorPix?brl(valorPix):'Valor livre';
+  $('pixValor').textContent=valorPix?brl(valorPix):'A partir de '+brl(MIN_PIX);
+  if(!valorPix){$('qrcode').textContent='Digite um valor a partir de '+brl(MIN_PIX)+'.';$('pixCode').value='';$('copiar').disabled=true;qr=null;return}
   if(!chave){$('qrcode').textContent=loaded?'A chave Pix ainda não foi cadastrada pelos anfitriões.':'';$('pixCode').value='';$('pixPara').textContent='';$('pixChaveTxt').textContent='';$('copiar').disabled=true;qr=null;return}
   const code=pixPayload(chave,cfg.pix_nome,cfg.pix_cidade,valorPix);
   $('pixCode').value=code;$('copiar').disabled=false;
@@ -141,7 +159,7 @@ $('copiarLink').addEventListener('click',()=>copiar($('linkConvite'),'Link do co
 $('nomePix').value=store.get('nome','');
 $('registrarPix').addEventListener('click',async()=>{
   const nome=$('nomePix').value.trim();
-  if(!valorPix){toast('Escolha ou digite o valor que você enviou.');return}
+  if(!valorPix||valorPix<MIN_PIX){toast('O valor mínimo é '+brl(MIN_PIX)+'.');return}
   if(nome.length<2){toast('Digite seu nome para registrar.');return}
   store.set('nome',nome);const btn=$('registrarPix');btn.disabled=true;
   try{const r=await rpc('registrar_pix',{p_codigo:codigo,p_nome:nome,p_valor:valorPix,p_recado:$('recadoPix').value.trim().slice(0,300)});

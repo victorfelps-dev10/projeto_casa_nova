@@ -75,6 +75,8 @@ button,input,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 .item.mine{border-color:var(--blue);opacity:1}.item.mine .who{color:var(--blue)}
 .item .act{display:flex;gap:8px;flex-wrap:wrap}.item .btn{padding:8px 16px}
 .empty{color:var(--mute);padding:24px 0}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;font-size:15px}.buy a{color:var(--blue);font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sunsoft);border:1px solid var(--sun);white-space:nowrap}
 </style>
 <style>
 .bloq{display:none}body.locked .bloq{display:block}
@@ -116,14 +118,14 @@ body.locked #lista,body.locked #pix,body.locked #plan,body.locked .cta,body.lock
       <h2>Prefere dar em dinheiro?</h2>
       <p>Escolha um valor, aponte a câmera do app do banco para o QR Code ou use o Pix copia e cola. Depois, se quiser, registre a contribuição para os anfitriões saberem que veio de você.</p>
       <div class="vals" id="vals"></div>
-      <div class="field"><label for="valor">Outro valor (R$)</label><input id="valor" inputmode="decimal" placeholder="Ex.: 75,00"></div>
+      <div class="field"><label for="valor">Outro valor (mínimo R$ 100,00)</label><input id="valor" inputmode="decimal" placeholder="Ex.: 250,00" aria-describedby="valorErro"><small id="valorErro" role="alert" style="color:#c2361b;font-weight:600"></small></div>
       <div class="field"><label for="nomePix">Seu nome</label><input id="nomePix" maxlength="80" autocomplete="name"></div>
       <div class="field"><label for="recadoPix">Recado (opcional)</label><textarea id="recadoPix" rows="2" placeholder="Felicidades no novo lar!"></textarea></div>
       <button class="btn" id="registrarPix">Já enviei, registrar contribuição</button>
       <p class="note" id="pixMeu"></p>
     </div>
     <div class="qr" aria-live="polite">
-      <div class="big" id="pixValor">Valor livre</div>
+      <div class="big" id="pixValor">R$ 100,00</div>
       <div id="qrcode"></div>
       <div style="font-size:14px;text-align:center" id="pixPara"></div>
       <div class="copy"><input id="pixCode" readonly aria-label="Pix copia e cola"><button class="btn" id="copiar">Copiar</button></div>
@@ -173,6 +175,7 @@ dialog::backdrop{background:rgba(10,10,20,.45)}dialog h3{font-size:24px;margin-b
   <form method="dialog" id="dlgForm">
     <h3 id="dlgTitulo">Reservar presente</h3>
     <p id="dlgTexto" style="margin:0 0 8px;color:var(--mute)"></p>
+    <p class="buy" style="margin:0 0 6px"><span class="tag">Comprar online</span><a id="dlgLink" href="#" target="_blank" rel="noopener noreferrer">Ver sugestão de loja</a></p>
     <div class="field"><label for="dlgNome">Seu nome</label><input id="dlgNome" maxlength="80" autocomplete="name" required></div>
     <div class="field"><label for="dlgRecado">Recado para os anfitriões (opcional)</label><textarea id="dlgRecado" rows="3" maxlength="300"></textarea></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
