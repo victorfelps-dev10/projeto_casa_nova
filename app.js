@@ -62,13 +62,24 @@ let cfg={},reservados=new Set(),adminRes={},adminPix=[],codigoConvidado='';
 let minhas=store.get('minhas',{}); // item -> token
 
 /* ======================= Planta e lista ======================= */
-$('plan').innerHTML=ROOMS.map(r=>`<button class="room" style="grid-area:${r.id}" data-room="${r.id}"><b>${r.nome}</b><span><small id="c-${r.id}">${r.itens.length} itens</small><span class="bar"><i id="b-${r.id}"></i></span></span></button>`).join('');
-$('secoes').innerHTML=ROOMS.map(r=>`<section class="sec" id="sec-${r.id}"><h2>${r.nome} <span id="s-${r.id}"></span></h2><div class="grid">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div><h3>${esc(n)}</h3>${d?`<p>${esc(d)}</p>`:''}</div><div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Nenhum item encontrado.</p>';
+const ARROW='<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
+// Ícones por cômodo (traço, mesmo estilo do modelo do Figma)
+const ICON={
+  cozinha:'<path d="M8 15h17a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6Z"/><path d="M25 16h5M11 12c0-2 2-2 2-4M17 12c0-2 2-2 2-4"/>',
+  sala:'<path d="m12 16 4-9h5l4 9H12Z"/><path d="M18.5 16v9M14 26h9"/><path d="M10 16h17"/>',
+  quarto:'<path d="M7 20h22v7M7 27v-14M7 18h22v9"/><path d="M11 14h6a3 3 0 0 1 3 3v1h-9v-4Z"/><path d="M20 14h5a4 4 0 0 1 4 4"/>',
+  banheiro:'<path d="M11 8h14v20H11z"/><path d="M11 13h14M15 17h6M15 21h6"/>',
+  lavanderia:'<path d="m9 14 2 14h14l2-14H9Z"/><path d="M13 14c0-8 10-8 10 0M12 19h13M13 23h11"/>'};
+const TOTAL=Object.keys(ITEM).length;
+$('plan').innerHTML=ROOMS.map((r,i)=>`<button class="room" style="grid-area:${r.id}" data-room="${r.id}"><span class="rn">0${i+1}</span><b>${r.nome}</b><span><small id="c-${r.id}">${r.itens.length} itens</small><span class="bar"><i id="b-${r.id}"></i></span></span></button>`).join('');
+let num=0;
+$('secoes').innerHTML=ROOMS.map((r,i)=>`<section class="sec" id="sec-${r.id}"><div class="sec-t"><h3 class="display">${r.nome}</h3><span class="count" id="s-${r.id}"></span></div><div class="grid">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div class="top"><span>${String(++num).padStart(2,'0')}</span><span>${r.nome}</span></div><div class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div><h4>${esc(n)}</h4>${d?`<p>${esc(d)}</p>`:''}<div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Não encontramos nenhum presente com esse nome.</p>';
 $('plan').addEventListener('click',e=>{const b=e.target.closest('.room');if(b)$('sec-'+b.dataset.room).scrollIntoView({behavior:'smooth'})});
 document.querySelectorAll('.tools .chip').forEach(c=>c.addEventListener('click',()=>{filtro=c.dataset.f;document.querySelectorAll('.tools .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}));
 $('busca').addEventListener('input',e=>{busca=e.target.value.trim().toLowerCase();render()});
 
 function render(){
+  let tot=0;
   for(const r of ROOMS){
     let n=0,vis=0;
     for(const [id] of r.itens){
@@ -76,19 +87,21 @@ function render(){
       el.classList.toggle('taken',t&&!mine);el.classList.toggle('mine',mine);
       const who=el.querySelector('.who'),act=el.querySelector('.act');
       who.textContent=mine?'Você vai dar este presente':t?(owner&&adminRes[id]?'Escolhido por '+adminRes[id].convidado:'Já escolhido'):'';
-      act.innerHTML=mine?`<span class="buy"><span class="tag">Comprar online</span><a href="${esc(linkCompra(id))}" target="_blank" rel="noopener noreferrer">Ver sugestão de loja</a></span><button class="btn ghost" data-acao="cancelar" data-id="${id}">Desistir</button>`:
-        t?(owner?`<button class="btn ghost" data-acao="liberar" data-id="${id}">Liberar item</button>`:''):
-        `<button class="btn" data-acao="reservar" data-id="${id}" ${loaded?'':'disabled'}>Quero dar este</button>`;
+      act.innerHTML=mine?`<span class="buy"><span class="tag">Comprar online</span><a class="link" href="${esc(linkCompra(id))}" target="_blank" rel="noopener noreferrer">Ver sugestão de loja ${ARROW}</a></span><button class="link muted" data-acao="cancelar" data-id="${id}">Desistir</button>`:
+        t?(owner?`<button class="link muted" data-acao="liberar" data-id="${id}">Liberar item</button>`:''):
+        `<button class="link" data-acao="reservar" data-id="${id}" ${loaded?'':'disabled'}>Quero presentear ${ARROW}</button>`;
       const txt=(ITEM[id].nome+' '+ITEM[id].dica).toLowerCase();
       const show=(!busca||txt.includes(busca))&&(filtro==='todos'||(filtro==='livres'&&!t)||(filtro==='meus'&&mine));
       el.hidden=!show;if(show)vis++;
     }
     $('sec-'+r.id).hidden=!vis;
-    $('c-'+r.id).textContent=`${n} de ${r.itens.length} já escolhidos`;
-    $('s-'+r.id).textContent=`${r.itens.length-n} disponíveis`;
+    tot+=n;
+    $('c-'+r.id).textContent=`${n}/${r.itens.length} escolhidos`;
+    $('s-'+r.id).textContent=`${r.itens.length-n} de ${r.itens.length} disponíveis`;
     $('b-'+r.id).style.width=(n/r.itens.length*100)+'%';
   }
   $('vazio').hidden=!!document.querySelector('.sec:not([hidden])');
+  $('totalNota').innerHTML=loaded?`${tot} de ${TOTAL} presentes<br>já escolhidos`:'Planta da casa<br>toque num cômodo';
   $('titulo').textContent=cfg.titulo||'Chá de Casa Nova';document.title=cfg.titulo||'Chá de Casa Nova';
   if(cfg.mensagem)$('mensagem').textContent=cfg.mensagem;
   renderAdmin();renderMeuPix();
@@ -97,7 +110,7 @@ function render(){
 /* ======================= Ações ======================= */
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-acao]');if(!b)return;const id=b.dataset.id,it=ITEM[id];
-  if(b.dataset.acao==='reservar'){pendingId=id;$('dlgTitulo').textContent=it.nome;$('dlgTexto').textContent='Ao confirmar, este item some da lista para os outros convidados.';$('dlgLink').href=linkCompra(id);$('dlgNome').value=store.get('nome','');$('dlgRecado').value='';$('dlg').showModal()}
+  if(b.dataset.acao==='reservar'){pendingId=id;$('dlgTitulo').textContent='Reservar '+it.nome.charAt(0).toLowerCase()+it.nome.slice(1);$('dlgTexto').textContent='Conte para nós quem está enviando este presente. Ao confirmar, ele some da lista para os outros convidados.';$('dlgLink').href=linkCompra(id);$('dlgNome').value=store.get('nome','');$('dlgRecado').value='';$('dlg').showModal()}
   if(b.dataset.acao==='cancelar'){
     b.disabled=true;
     try{const r=await rpc('desistir',{p_codigo:codigo,p_item:id,p_token:minhas[id]});delete minhas[id];store.set('minhas',minhas);toast(r.ok?'Reserva desfeita.':'Esta reserva já não estava mais ativa.');await carregar()}
@@ -174,7 +187,7 @@ function renderMeuPix(){const p=store.get('meuPix',[]);const tot=p.reduce((a,x)=
 function renderAdmin(){
   $('admin').hidden=!owner;if(!owner)return;
   $('linkConvite').value=codigoConvidado?location.origin+location.pathname+'#c='+codigoConvidado:'';
-  const rows=Object.values(adminRes).sort((a,b)=>a.criado_em<b.criado_em?-1:1).map(r=>`<tr><td>${esc(ITEM[r.item_id]?ITEM[r.item_id].nome:r.item_id)}${r.recado?`<br><small style="color:var(--mute)">“${esc(r.recado)}”</small>`:''}</td><td>${esc(r.convidado)}</td><td><button class="btn ghost" data-acao="liberar" data-id="${esc(r.item_id)}">Liberar</button></td></tr>`);
+  const rows=Object.values(adminRes).sort((a,b)=>a.criado_em<b.criado_em?-1:1).map(r=>`<tr><td>${esc(ITEM[r.item_id]?ITEM[r.item_id].nome:r.item_id)}${r.recado?`<br><small style="color:var(--mute)">“${esc(r.recado)}”</small>`:''}</td><td>${esc(r.convidado)}</td><td><button class="link muted" data-acao="liberar" data-id="${esc(r.item_id)}">Liberar</button></td></tr>`);
   $('tReservas').innerHTML=rows.join('')||'<tr><td colspan="3" style="color:var(--mute)">Nenhuma reserva ainda.</td></tr>';
   const tot=adminPix.reduce((a,p)=>a+(+p.valor||0),0);
   $('tPix').innerHTML=(adminPix.map(p=>`<tr><td>${esc(p.convidado)}</td><td class="num">${esc(brl(p.valor))}</td><td>${esc(p.recado||'')}</td></tr>`).join('')+(adminPix.length?`<tr><td><b>Total</b></td><td class="num"><b>${esc(brl(tot))}</b></td><td></td></tr>`:''))||'<tr><td colspan="3" style="color:var(--mute)">Nenhuma contribuição registrada.</td></tr>';

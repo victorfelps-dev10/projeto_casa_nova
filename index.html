@@ -7,181 +7,286 @@
 <meta name="referrer" content="no-referrer">
 <title>Chá de Casa Nova</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: caloroso e direto, como um convite entre amigos.
-   IDEA: a planta baixa da casa — cada cômodo é uma gaveta de presentes.
-   PICTURE: planta da casa em paredes grossas, com quanto de cada cômodo já foi escolhido.
-   COLOUR and TYPE: amarelo-sol dominante, tinta quase preta, cobalto de destaque; Syne + Figtree.
-   LAYOUT: título curto, planta, lista por cômodo, Pix ao final; uma coluna no celular. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14151b);--ink:light-dark(#17161a,#f3f1ea);--mute:light-dark(#5f5b66,#a9a6b2);--sun:light-dark(#ffcf4a,#e0ae2a);--sunsoft:light-dark(#fff4cf,#2a2618);--blue:light-dark(#2140d8,#8ea2ff);--line:light-dark(#17161a,#e9e5d8);--card:light-dark(#fff,#1c1d25);--rule:light-dark(#e7e3d6,#33343f);--ok:light-dark(#1f7a4d,#6fd3a0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Visual inspirado no modelo "Lista de Presentes" (Figma Make):
+   papel claro, azul cobalto, laranja de destaque, Space Grotesk + Manrope,
+   cantos retos, linhas finas e a planta da casa como um blueprint. */
+:root{
+  --ink:#16191d;--blue:#2949d3;--blue-dark:#1e36a7;--cream:#eeede8;--paper:#f7f7f4;
+  --orange:#ff6933;--line:#d5d6d3;--mute:#69736d;--soft:#e6e8f5;--night:#0d0f12;
+  color-scheme:light;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Syne,Figtree,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-button,input,textarea{font:inherit;font-size:16px}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--ink);color:var(--bg);font-weight:700}
-.btn.ghost{background:transparent;color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1240px,calc(100% - 64px));margin:0 auto}
+.eyebrow{display:inline-block;margin-bottom:18px;color:var(--blue);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.display{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-.05em;margin:0;text-wrap:balance}
+.arrow{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:54px;padding:0 24px;border:1px solid var(--blue);border-radius:0;background:var(--blue);color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:transform .18s ease,background .18s ease}
+.primary:hover{transform:translateY(-2px);background:var(--blue-dark)}
+.primary:disabled{opacity:.45;transform:none;cursor:not-allowed}
+.link{display:inline-flex;align-items:center;gap:12px;padding:10px 0 5px;border:0;border-bottom:1px solid var(--blue);background:transparent;color:var(--blue);font-size:13px;font-weight:600;text-decoration:none;min-height:40px}
+.link:disabled{opacity:.45;cursor:not-allowed}
+.link.muted{color:var(--mute);border-color:var(--line)}
+.text-btn{padding:7px 0;border:0;border-bottom:1px solid transparent;background:transparent;font-size:14px;font-weight:500;text-decoration:none;color:var(--ink)}
+.text-btn:hover{border-color:var(--blue)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--sun);color:#17161a;padding-bottom:clamp(36px,5vw,72px)}
-.hero .top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
-.hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:800;max-width:16ch}
-.hero p{max-width:58ch;margin:12px 0 0;font-size:17px}
-.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
-.hero .btn{background:#17161a;color:#fff;border-color:#17161a}.hero .btn.ghost{background:transparent;color:#17161a}
-.plan{display:grid;gap:0;border:6px solid #17161a;background:#fffdf3;grid-template-columns:1.3fr 1fr .8fr;grid-template-areas:"sala cozinha lavanderia" "quarto quarto banheiro";box-shadow:10px 10px 0 rgba(0,0,0,.14)}
-.room{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding:18px 18px 16px;min-height:150px;border:3px solid #17161a;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#17161a}
-.room:hover,.room:focus-visible{background:#fff1bf}.room:focus-visible{outline:3px solid #2140d8;outline-offset:-6px}
-.room::after{content:"";position:absolute;background:#fffdf3;width:46px;height:6px;bottom:-4px;left:22px}
-.room b{font-family:Syne,sans-serif;font-size:22px}.room small{font-size:14px;color:#4a4652}
-.room>span{display:flex;flex-direction:column;gap:6px}.room .bar{display:block;width:100%;height:8px;background:#ece6cf;border-radius:4px;overflow:hidden}.room .bar i{display:block;height:100%;width:0;background:#2140d8;transition:width .6s ease}
-@media(max-width:600px){.plan{grid-template-columns:1fr 1fr;grid-template-areas:"sala cozinha" "quarto quarto" "banheiro lavanderia"}.room{min-height:118px;padding:14px}.room b{font-size:19px}}
+.site-header{height:96px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(22,25,29,.12)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:700 13px "Space Grotesk",sans-serif;letter-spacing:.12em}
+.mark{width:42px;height:42px;display:inline-grid;place-items:center;background:var(--blue);color:#fff;font:700 12px "Space Grotesk",sans-serif}
+.site-header nav{display:flex;gap:32px}
+body.locked .site-header nav{display:none}
+@media(max-width:600px){.wrap{width:calc(100% - 36px)}.site-header{height:76px}.site-header nav{gap:16px}.site-header nav a{font-size:13px}}
 </style>
-<header class="band hero">
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h1 id="titulo">Chá de Casa Nova</h1>
-        <p id="mensagem">Estamos montando nosso cantinho e preparamos uma lista só com o essencial de cada cômodo. Escolha um presente e reserve para ninguém repetir — ou, se preferir, contribua por Pix.</p>
-      </div>
-      <div class="cta"><a class="btn" href="#lista" style="text-decoration:none;display:inline-flex;align-items:center">Escolher presente</a><a class="btn ghost" href="#pix" style="text-decoration:none;display:inline-flex;align-items:center">Presentear com Pix</a></div>
-    </div>
-    <nav class="plan" id="plan" aria-label="Cômodos da casa"></nav>
-  </div>
+<header class="wrap site-header">
+  <a class="brand" href="#inicio"><span class="mark">CN</span><span>CASA NOVA</span></a>
+  <nav aria-label="Navegação principal"><a class="text-btn" href="#lista">Presentes</a><a class="text-btn" href="#pix">Contribuir</a></nav>
 </header>
 
 <style>
-.status{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.note{margin:20px 0 0;padding:12px 16px;border-radius:12px;background:var(--sunsoft);font-size:15px}
-.note:empty{display:none}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:24px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--rule);background:transparent;color:var(--ink);font-weight:600}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.search{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink);width:min(320px,100%)}
-.sec{margin-top:40px}.sec h2{font-size:32px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.sec h2 span{font:600 15px Figtree,sans-serif;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:16px}
-.item{background:var(--card);border:2px solid var(--rule);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
-.item h3{font:700 17px/1.3 Figtree,sans-serif}.item p{margin:0;color:var(--mute);font-size:14px}
-.item .who{font-size:14px;font-weight:600}
-.item.taken{opacity:.62;background:transparent}.item.taken h3{text-decoration:line-through}
-.item.mine{border-color:var(--blue);opacity:1}.item.mine .who{color:var(--blue)}
-.item .act{display:flex;gap:8px;flex-wrap:wrap}.item .btn{padding:8px 16px}
-.empty{color:var(--mute);padding:24px 0}
-.buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;font-size:15px}.buy a{color:var(--blue);font-weight:700;min-height:32px;display:inline-flex;align-items:center}
-.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sunsoft);border:1px solid var(--sun);white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr minmax(0,.95fr);gap:64px;align-items:center;padding:72px 0 88px}
+.hero h1{font-size:clamp(46px,6vw,88px);line-height:.98}
+.hero h1 em{display:block;color:var(--blue);font-style:normal}
+.hero-copy>p{max-width:560px;margin:28px 0 36px;color:#5d6862;font-size:17px;line-height:1.75}
+.hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.blueprint{position:relative;padding:58px 26px 26px;background-color:var(--blue);background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px;box-shadow:22px 22px 0 rgba(11,26,101,.18)}
+.bp-index{position:absolute;top:22px;left:26px;color:rgba(255,255,255,.7);font:500 10px "Space Grotesk",sans-serif;letter-spacing:.16em}
+.bp-axis{position:absolute;right:18px;top:18px;width:54px;height:54px;border-top:1px solid rgba(255,255,255,.5);border-right:1px solid rgba(255,255,255,.5)}
+.plan{display:grid;grid-template-columns:1.3fr 1fr .85fr;grid-template-areas:"sala cozinha lavanderia" "quarto quarto banheiro";border:3px solid #fff;background:rgba(255,255,255,.04)}
+.room{all:unset;box-sizing:border-box;cursor:pointer;position:relative;min-height:150px;padding:16px 16px 14px;border:1.5px solid rgba(255,255,255,.85);display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;transition:background .18s ease}
+.room:hover{background:rgba(255,255,255,.1)}.room:focus-visible{outline:2px solid var(--orange);outline-offset:-5px}
+.room::after{content:"";position:absolute;bottom:-3px;left:20px;width:40px;height:4px;background:var(--blue)}
+.room .rn{font:500 10px "Space Grotesk",sans-serif;letter-spacing:.16em;color:rgba(255,255,255,.65)}
+.room b{font:600 21px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.room small{display:block;font-size:12px;color:rgba(255,255,255,.82);margin-bottom:6px}
+.room .bar{display:block;height:4px;background:rgba(255,255,255,.22)}.room .bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .6s ease}
+.note{position:absolute;right:-14px;bottom:-22px;z-index:2;padding:12px 16px;background:var(--orange);color:var(--ink);font:600 11px/1.5 "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:56px;padding:56px 0 72px}}
+@media(max-width:600px){.hero-actions{flex-direction:column;align-items:stretch;gap:12px}.hero-actions .text-btn{align-self:center}
+  .blueprint{padding:50px 14px 14px}.plan{grid-template-columns:1fr 1fr;grid-template-areas:"sala cozinha" "quarto quarto" "banheiro lavanderia"}.room{min-height:118px;padding:12px}.room b{font-size:18px}.note{right:-6px}}
 </style>
+<section class="wrap hero" id="inicio">
+  <div class="hero-copy">
+    <span class="eyebrow">Chá de casa nova</span>
+    <h1 class="display"><span id="titulo">Chá de Casa Nova</span><em>Um novo começo.</em></h1>
+    <p id="mensagem">Estamos montando nosso cantinho e preparamos uma lista só com o essencial de cada cômodo. Escolha um presente e reserve para ninguém repetir — ou, se preferir, contribua por Pix.</p>
+    <div class="hero-actions">
+      <a class="primary" href="#lista">Ver lista de presentes <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <a class="text-btn" href="#pix">Prefiro contribuir</a>
+    </div>
+  </div>
+  <div class="blueprint" id="planWrap">
+    <span class="bp-index">01 / PLANTA DA CASA</span><span class="bp-axis" aria-hidden="true"></span>
+    <nav class="plan" id="plan" aria-label="Cômodos da casa — toque para ver os itens"></nav>
+    <span class="note" id="totalNota">Planta da casa<br>toque num cômodo</span>
+  </div>
+</section>
+
 <style>
-.bloq{display:none}body.locked .bloq{display:block}
-body.locked #lista,body.locked #pix,body.locked #plan,body.locked .cta,body.locked #aviso{display:none}
-.bloq .wrap{max-width:1240px}.bloq p{max-width:58ch}.bloq h2{font-size:32px;margin-bottom:10px}
+.bloq{display:none;padding:0 0 110px}body.locked .bloq{display:block}
+body.locked #lista,body.locked #pix,body.locked #planWrap,body.locked .hero-actions,body.locked #aviso{display:none}
+body.locked .hero{grid-template-columns:1fr;padding-bottom:40px}
+.bloq-card{max-width:620px;padding:40px;border:1px solid var(--line);background:#fff}
+.bloq-card h2{font-size:clamp(30px,4vw,42px);line-height:1.1;margin-bottom:12px}.bloq-card p{margin:0;color:var(--mute)}
+.aviso{margin:0 auto 24px;padding:14px 18px;background:var(--ink);color:#fff;font-size:14px}.aviso:empty{display:none}
 </style>
-<section class="band bloq" id="bloqueio"><div class="wrap"><h2>Este convite é privado</h2><p id="bloqTexto">Abra a página pelo link que você recebeu dos anfitriões. Sem ele, a lista não é exibida.</p></div></section>
-<p class="status note" id="aviso" role="status">Carregando reservas…</p>
-<main class="band" id="lista">
+<section class="wrap bloq" id="bloqueio"><div class="bloq-card"><span class="eyebrow">Acesso por convite</span><h2 class="display">Este convite é privado</h2><p id="bloqTexto">Abra a página pelo link que você recebeu dos anfitriões. Sem ele, a lista não é exibida.</p></div></section>
+<p class="wrap aviso" id="aviso" role="status">Carregando reservas…</p>
+
+<style>
+.gifts{padding:110px 0 120px;background:var(--cream)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:56px;padding-bottom:48px}
+.sec-head h2{font-size:clamp(40px,5vw,64px);line-height:1.05}
+.sec-head>p{max-width:430px;margin:0 0 6px;color:var(--mute);font-size:14px;line-height:1.7}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:8px 16px;border:0;border-radius:30px;background:transparent;color:#5d6862;font-size:13px;font-weight:500}
+.chip:hover{background:rgba(41,73,211,.08)}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff}
+.search{min-width:240px;display:flex;align-items:center;gap:10px;padding:0 4px;border-bottom:1px solid #abb5ad}
+.search svg{width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:1.5;flex:none}
+.search input{width:100%;min-height:42px;border:0;outline:0;background:transparent;font-size:16px}
+.search input::placeholder{color:#8a958e}
+.sec{margin-top:64px}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-t h3{font-size:32px;line-height:1.1}
+.sec-t .count{color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.item{min-height:300px;padding:24px;display:flex;flex-direction:column;background:var(--paper);transition:background .18s ease}
+.item:hover{background:#fffefa}
+.item .top{display:flex;justify-content:space-between;gap:10px;color:#849087;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.item .ico{width:64px;height:64px;margin:30px 0 22px;display:grid;place-items:center;background:var(--soft);color:var(--blue)}
+.item .ico svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.item h4{margin:0 0 6px;font:600 20px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.item p{margin:0;color:#7a857f;font-size:13px}
+.item .who{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.item .who:empty{display:none}
+.item .act{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.item.taken{opacity:.55}.item.taken .who{color:var(--mute)}.item.taken h4{text-decoration:line-through}
+.item.mine{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}.item.mine .who{color:var(--blue)}.item.mine .ico{background:var(--blue);color:#fff}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;width:100%}
+.tag{display:inline-block;padding:4px 9px;background:var(--orange);color:var(--ink);font:600 10px "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.empty{padding:60px 0;color:var(--mute);text-align:center}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.sec-head{display:block}.sec-head>p{margin-top:20px}.toolbar{flex-direction:column;align-items:stretch}}
+@media(max-width:600px){.gifts{padding:76px 0 84px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chip{flex:0 0 auto}.grid{grid-template-columns:minmax(0,1fr)}.item{min-height:0}.item .ico{margin:22px 0 16px}}
+</style>
+<main class="gifts" id="lista">
   <div class="wrap">
-    <div class="tools">
+    <div class="sec-head">
+      <div><span class="eyebrow">Lista essencial</span><h2 class="display">Lista para a casa</h2></div>
+      <p>Só o essencial de cada cômodo. Cada item pode ser reservado uma vez, assim ninguém repete presente. Toque num cômodo da planta para ir direto a ele.</p>
+    </div>
+    <div class="toolbar">
       <div class="chips" role="group" aria-label="Filtrar">
         <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
         <button class="chip" data-f="livres" aria-pressed="false">Disponíveis</button>
         <button class="chip" data-f="meus" aria-pressed="false">Meus presentes</button>
       </div>
-      <input class="search" id="busca" type="search" placeholder="Buscar item…" aria-label="Buscar item">
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><span class="sr-only">Buscar presente</span><input id="busca" type="search" placeholder="Buscar presente"></label>
     </div>
     <div id="secoes"></div>
   </div>
 </main>
 
 <style>
-.pix{background:var(--sunsoft)}
-.pixbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
-.pix h2{font-size:clamp(30px,4vw,44px)}
-.vals{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-weight:600;font-size:15px}
-.field input,.field textarea{min-height:44px;padding:10px 12px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink);width:100%}
-.qr{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#17161a}
-.qr #qrcode{width:220px;height:220px;display:grid;place-items:center}.qr #qrcode img,.qr #qrcode canvas{width:220px!important;height:220px!important}
-.qr .big{font:800 clamp(28px,4vw,40px)/1 Syne,sans-serif;white-space:nowrap}
-.copy{display:flex;gap:8px;width:100%}.copy input{flex:1;min-height:44px;padding:8px 10px;border-radius:10px;border:2px solid #d9d4c4;font-size:14px;color:#17161a;background:#faf8f1}
-@media(max-width:760px){.pixbox{grid-template-columns:1fr}}
+.pix{padding:110px 0;background:var(--ink);color:#f8f5ed}
+.pix .eyebrow{color:#aebbff}
+.pixbox{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:80px;align-items:start}
+.pix h2{font-size:clamp(40px,5vw,64px);line-height:1.05}
+.pix-intro{max-width:470px;margin:24px 0 32px;color:#d6ddd8;font-size:16px;line-height:1.75}
+.vals{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.vals .chip{border:1px solid rgba(255,255,255,.3);color:#e9ece9}
+.vals .chip:hover{background:rgba(255,255,255,.08)}
+.vals .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.field{display:flex;flex-direction:column;gap:8px;margin:0 0 20px}
+.field label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pix .field label{color:#aebbff}
+.pix .field input,.pix .field textarea{min-height:46px;padding:10px 0;border:0;border-bottom:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:16px;outline:0;resize:vertical}
+.pix .field input:focus,.pix .field textarea:focus{border-color:#fff}
+.pix .field input::placeholder,.pix .field textarea::placeholder{color:rgba(255,255,255,.45)}
+.erro{color:var(--orange);font-weight:600;font-size:13px}.erro:empty{display:none}
+.pix .link{color:#fff;border-color:#d4ddd6;font-size:14px}
+.pix-meu{margin:16px 0 0;color:#cbd7cd;font-size:14px}.pix-meu:empty{display:none}
+.qr{background:var(--paper);color:var(--ink);padding:32px;display:flex;flex-direction:column;align-items:center;gap:14px;border-left:6px solid var(--orange)}
+.qr .eyebrow{color:var(--blue);margin:0;align-self:flex-start}
+.qr .big{align-self:flex-start;font:600 clamp(34px,4vw,48px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;white-space:nowrap}
+#qrcode{width:220px;min-height:220px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;background:#fff;padding:0}
+#qrcode img,#qrcode canvas{width:220px!important;height:220px!important}
+.qr .to{font-size:13px;color:var(--mute);text-align:center}
+.copy{display:flex;gap:0;width:100%}
+.copy input{flex:1;min-height:48px;padding:0 12px;border:1px solid var(--line);border-right:0;background:#fff;font-size:13px;color:var(--ink);outline:0}
+.copy .primary{min-height:48px;padding:0 18px}
+@media(max-width:900px){.pixbox{grid-template-columns:1fr;gap:48px}}
+@media(max-width:600px){.pix{padding:76px 0}.qr{padding:24px 18px}}
 </style>
-<section class="band pix" id="pix">
+<section class="pix" id="pix">
   <div class="wrap pixbox">
     <div>
-      <h2>Prefere dar em dinheiro?</h2>
-      <p>Escolha um valor, aponte a câmera do app do banco para o QR Code ou use o Pix copia e cola. Depois, se quiser, registre a contribuição para os anfitriões saberem que veio de você.</p>
-      <div class="vals" id="vals"></div>
-      <div class="field"><label for="valor">Outro valor (mínimo R$ 100,00)</label><input id="valor" inputmode="decimal" placeholder="Ex.: 250,00" aria-describedby="valorErro"><small id="valorErro" role="alert" style="color:#c2361b;font-weight:600"></small></div>
-      <div class="field"><label for="nomePix">Seu nome</label><input id="nomePix" maxlength="80" autocomplete="name"></div>
+      <span class="eyebrow">Outra forma de carinho</span>
+      <h2 class="display">Quer contribuir<br>de outro jeito?</h2>
+      <p class="pix-intro">Escolha um valor, aponte a câmera do app do banco para o QR Code ou use o Pix copia e cola. Depois, se quiser, registre a contribuição para sabermos que veio de você.</p>
+      <div class="vals" id="vals" role="group" aria-label="Valores sugeridos"></div>
+      <div class="field"><label for="valor">Outro valor (mínimo R$ 100,00)</label><input id="valor" inputmode="decimal" placeholder="Ex.: 250,00" aria-describedby="valorErro"><small id="valorErro" class="erro" role="alert"></small></div>
+      <div class="field"><label for="nomePix">Seu nome</label><input id="nomePix" maxlength="80" autocomplete="name" placeholder="Como você quer aparecer"></div>
       <div class="field"><label for="recadoPix">Recado (opcional)</label><textarea id="recadoPix" rows="2" placeholder="Felicidades no novo lar!"></textarea></div>
-      <button class="btn" id="registrarPix">Já enviei, registrar contribuição</button>
-      <p class="note" id="pixMeu"></p>
+      <button class="link" id="registrarPix">Já enviei, registrar contribuição <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+      <p class="pix-meu" id="pixMeu"></p>
     </div>
     <div class="qr" aria-live="polite">
+      <span class="eyebrow">Pix</span>
       <div class="big" id="pixValor">R$ 100,00</div>
       <div id="qrcode"></div>
-      <div style="font-size:14px;text-align:center" id="pixPara"></div>
-      <div class="copy"><input id="pixCode" readonly aria-label="Pix copia e cola"><button class="btn" id="copiar">Copiar</button></div>
-      <small id="pixChaveTxt" style="font-size:13px;text-align:center"></small>
+      <div class="to" id="pixPara"></div>
+      <div class="copy"><input id="pixCode" readonly aria-label="Pix copia e cola"><button class="primary" id="copiar">Copiar</button></div>
+      <small class="to" id="pixChaveTxt"></small>
     </div>
   </div>
 </section>
 
 <style>
-.admin{border-top:2px solid var(--rule)}.admin[hidden]{display:none}
-.admin h2{font-size:32px}.admin .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:16px}
-.admin table{width:100%;border-collapse:collapse;font-size:15px}.admin td,.admin th{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.admin{padding:90px 0;background:var(--paper);border-top:1px solid var(--line)}.admin[hidden]{display:none}
+.admin h2{font-size:clamp(34px,4vw,48px);line-height:1.1}
+.admin .lead{color:var(--mute);margin:12px 0 28px;max-width:640px}
+.admin .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px;margin-top:32px}
+.admin h3{font:600 20px "Space Grotesk",sans-serif;margin:0 0 14px}
+.admin .field label,.dlg .field label{color:var(--blue)}
+.admin .field input,.admin .field textarea,.dlg .field input,.dlg .field textarea{min-height:48px;padding:10px 14px;border:1px solid var(--line);background:#fff;font-size:16px;outline:0;border-radius:0;resize:vertical}
+.admin .field input:focus,.admin .field textarea:focus,.dlg .field input:focus,.dlg .field textarea:focus{border-color:var(--blue)}
+.admin table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line)}
+.admin th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#849087;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.admin td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .admin td.num{text-align:right;white-space:nowrap}
-footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
-dialog{border:2px solid var(--line);border-radius:20px;padding:24px;max-width:min(440px,92vw);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(10,10,20,.45)}dialog h3{font-size:24px;margin-bottom:8px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .25s}
-.toast.on{opacity:1}
+.admin .copy input{border-color:var(--line)}
+footer{min-height:120px;display:flex;align-items:center;gap:20px;background:var(--night);color:#bbc6bd;font-size:12px;padding:28px max(32px,calc((100vw - 1240px)/2))}
+footer p{margin:0}footer p:last-child{margin-left:auto}
+@media(max-width:600px){footer{flex-direction:column;align-items:flex-start;gap:8px;padding:30px 18px}footer p:last-child{margin-left:0}}
+@media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;padding:3px 12px}}
 </style>
-<section class="band admin" id="admin" hidden>
+<section class="admin" id="admin" hidden>
   <div class="wrap">
-    <h2>Painel dos anfitriões</h2>
-    <p style="color:var(--mute)">Só aparece no seu link de anfitrião. Os convidados veem apenas “Já escolhido”, sem o nome de quem reservou.</p>
-    <div class="field" style="max-width:720px"><label for="linkConvite">Link para enviar aos convidados</label><div class="copy"><input id="linkConvite" readonly style="background:var(--card);color:var(--ink);border-color:var(--rule)"><button class="btn" id="copiarLink" type="button">Copiar link</button></div></div>
+    <span class="eyebrow">Só para você</span>
+    <h2 class="display">Painel dos anfitriões</h2>
+    <p class="lead">Só aparece no seu link de anfitrião. Os convidados veem apenas “Já escolhido”, sem o nome de quem reservou.</p>
+    <div class="field" style="max-width:760px"><label for="linkConvite">Link para enviar aos convidados</label><div class="copy"><input id="linkConvite" readonly><button class="primary" id="copiarLink" type="button">Copiar link</button></div></div>
     <div class="cols">
       <form id="cfgForm">
-        <h3 style="font-size:20px">Página e Pix</h3>
+        <h3>Página e Pix</h3>
         <div class="field"><label for="cTitulo">Título</label><input id="cTitulo" maxlength="80"></div>
         <div class="field"><label for="cMsg">Mensagem de boas-vindas</label><textarea id="cMsg" rows="3" maxlength="400"></textarea></div>
         <div class="field"><label for="cChave">Chave Pix (CPF, e-mail, celular com +55 ou aleatória)</label><input id="cChave" maxlength="77" autocomplete="off"></div>
         <div class="field"><label for="cNome">Nome do recebedor</label><input id="cNome" maxlength="25"></div>
         <div class="field"><label for="cCidade">Cidade</label><input id="cCidade" maxlength="15"></div>
-        <button class="btn" type="submit">Salvar</button>
+        <button class="primary" type="submit">Salvar <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
       </form>
       <div>
-        <h3 style="font-size:20px">Reservas</h3>
-        <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Quem</th><th></th></tr></thead><tbody id="tReservas"></tbody></table></div>
-        <h3 style="font-size:20px;margin-top:24px">Contribuições Pix registradas</h3>
-        <div class="scroll"><table class="stack"><thead><tr><th>Quem</th><th>Valor</th><th>Recado</th></tr></thead><tbody id="tPix"></tbody></table></div>
+        <h3>Reservas</h3>
+        <table class="stack"><thead><tr><th>Item</th><th>Quem</th><th></th></tr></thead><tbody id="tReservas"></tbody></table>
+        <h3 style="margin-top:32px">Contribuições Pix registradas</h3>
+        <table class="stack"><thead><tr><th>Quem</th><th>Valor</th><th>Recado</th></tr></thead><tbody id="tPix"></tbody></table>
       </div>
     </div>
   </div>
 </section>
-<footer>Ao reservar ou registrar um Pix, seu nome fica visível apenas para os anfitriões.</footer>
+<footer><span class="mark">CN</span><p>Chá de casa nova</p><p>Ao reservar ou registrar um Pix, seu nome fica visível apenas para os anfitriões.</p></footer>
 
-<dialog id="dlg">
+<style>
+dialog.dlg{border:0;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 24px 80px rgba(25,36,29,.24)}
+dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
+.dlg form{position:relative;padding:48px}
+.dlg .x{position:absolute;top:14px;right:18px;width:44px;height:44px;border:0;background:transparent;color:var(--blue);font-size:30px;font-weight:300;line-height:1}
+.dlg h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:10px}
+.dlg .sub{margin:0 0 18px;color:#748079;font-size:14px}
+.dlg .buy{margin-bottom:24px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dlg .primary{width:100%;margin-top:6px}
+.dlg .back{display:block;margin:14px auto 0}
+.toast{position:fixed;z-index:30;right:24px;bottom:24px;max-width:min(430px,calc(100vw - 48px));padding:16px 20px;background:var(--ink);color:#fff;box-shadow:0 12px 38px rgba(20,30,25,.2);font-size:14px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.toast.on{opacity:1;transform:none}
+@media(max-width:600px){.dlg form{padding:44px 22px 24px}.toast{left:16px;right:16px;bottom:16px;max-width:none}}
+</style>
+<dialog class="dlg" id="dlg">
   <form method="dialog" id="dlgForm">
-    <h3 id="dlgTitulo">Reservar presente</h3>
-    <p id="dlgTexto" style="margin:0 0 8px;color:var(--mute)"></p>
-    <p class="buy" style="margin:0 0 6px"><span class="tag">Comprar online</span><a id="dlgLink" href="#" target="_blank" rel="noopener noreferrer">Ver sugestão de loja</a></p>
-    <div class="field"><label for="dlgNome">Seu nome</label><input id="dlgNome" maxlength="80" autocomplete="name" required></div>
+    <button class="x" value="cancel" type="submit" formnovalidate aria-label="Fechar">×</button>
+    <span class="eyebrow">Boa escolha</span>
+    <h2 class="display" id="dlgTitulo">Reservar presente</h2>
+    <p class="sub" id="dlgTexto"></p>
+    <div class="buy"><span class="tag">Comprar online</span><a class="link" id="dlgLink" href="#" target="_blank" rel="noopener noreferrer">Ver sugestão de loja <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
+    <div class="field"><label for="dlgNome">Seu nome</label><input id="dlgNome" maxlength="80" autocomplete="name" placeholder="Digite seu nome" required></div>
     <div class="field"><label for="dlgRecado">Recado para os anfitriões (opcional)</label><textarea id="dlgRecado" rows="3" maxlength="300"></textarea></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
-      <button class="btn ghost" value="cancel" type="submit" formnovalidate>Voltar</button>
-      <button class="btn" value="ok" type="submit" id="dlgOk">Confirmar reserva</button>
-    </div>
+    <button class="primary" value="ok" type="submit" id="dlgOk">Confirmar reserva <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+    <button class="text-btn back" value="cancel" type="submit" formnovalidate>Voltar</button>
   </form>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
