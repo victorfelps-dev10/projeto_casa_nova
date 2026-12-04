@@ -120,13 +120,23 @@ body.locked .hero{grid-template-columns:1fr;padding-bottom:40px}
 .search input{width:100%;min-height:42px;border:0;outline:0;background:transparent;font-size:16px}
 .search input::placeholder{color:#8a958e}
 .sec{margin-top:64px}
-.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-t{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
 .sec-t h3{font-size:32px;line-height:1.1}
-.sec-t .count{color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.item{min-height:300px;padding:24px;display:flex;flex-direction:column;background:var(--paper);transition:background .18s ease}
+.sec-t .count{display:block;margin-top:6px;color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.nav{display:flex;gap:8px;flex:none}
+.navb{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);color:var(--blue)}
+.navb:hover{border-color:var(--blue);background:#fff}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 18px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:var(--blue) transparent;outline:0}
+.row:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.row::-webkit-scrollbar{height:6px}.row::-webkit-scrollbar-thumb{background:var(--blue)}
+.item{flex:0 0 280px;scroll-snap-align:start;min-height:320px;padding:24px;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);transition:background .18s ease,border-color .18s ease}
 .item:hover{background:#fffefa}
-.item .top{display:flex;justify-content:space-between;gap:10px;color:#849087;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.item .top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#849087;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.st{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 7px;font-size:10px;font-weight:700;letter-spacing:.1em;white-space:nowrap}
+.st svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.s-livre{background:var(--soft);color:var(--blue)}
+.s-ocupado{background:#e4e2dc;color:#5d6862}
+.s-meu{background:var(--blue);color:#fff}.s-meu svg{fill:currentColor}
 .item .ico{width:64px;height:64px;margin:30px 0 22px;display:grid;place-items:center;background:var(--soft);color:var(--blue)}
 .item .ico svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .item h4{margin:0 0 6px;font:600 20px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.02em}
@@ -134,14 +144,13 @@ body.locked .hero{grid-template-columns:1fr;padding-bottom:40px}
 .item .who{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .item .who:empty{display:none}
 .item .act{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-.item.taken{opacity:.55}.item.taken .who{color:var(--mute)}.item.taken h4{text-decoration:line-through}
-.item.mine{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}.item.mine .who{color:var(--blue)}.item.mine .ico{background:var(--blue);color:#fff}
+.item.taken{background:#f1f0eb}.item.taken .ico,.item.taken h4,.item.taken p{opacity:.5}.item.taken h4{text-decoration:line-through}.item.taken .who{color:var(--mute)}
+.item.mine{background:#fff;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.item.mine .who{color:var(--blue)}.item.mine .ico{background:var(--blue);color:#fff}
 .buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;width:100%}
 .tag{display:inline-block;padding:4px 9px;background:var(--orange);color:var(--ink);font:600 10px "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .empty{padding:60px 0;color:var(--mute);text-align:center}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.sec-head{display:block}.sec-head>p{margin-top:20px}.toolbar{flex-direction:column;align-items:stretch}}
-@media(max-width:600px){.gifts{padding:76px 0 84px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chip{flex:0 0 auto}.grid{grid-template-columns:minmax(0,1fr)}.item{min-height:0}.item .ico{margin:22px 0 16px}}
+@media(max-width:600px){.gifts{padding:76px 0 84px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chip{flex:0 0 auto}.item{flex-basis:82%;min-height:0}.sec-t h3{font-size:26px}.item .ico{margin:22px 0 16px}}
 </style>
 <main class="gifts" id="lista">
   <div class="wrap">
@@ -150,11 +159,7 @@ body.locked .hero{grid-template-columns:1fr;padding-bottom:40px}
       <p>Só o essencial de cada cômodo. Cada item pode ser reservado uma vez, assim ninguém repete presente. Toque num cômodo da planta para ir direto a ele.</p>
     </div>
     <div class="toolbar">
-      <div class="chips" role="group" aria-label="Filtrar">
-        <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
-        <button class="chip" data-f="livres" aria-pressed="false">Disponíveis</button>
-        <button class="chip" data-f="meus" aria-pressed="false">Meus presentes</button>
-      </div>
+      <div class="chips" id="filtros" role="group" aria-label="Filtrar por cômodo"></div>
       <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><span class="sr-only">Buscar presente</span><input id="busca" type="search" placeholder="Buscar presente"></label>
     </div>
     <div id="secoes"></div>
@@ -292,7 +297,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="config.js?v=20261204b"></script>
-<script src="app.js?v=20261204b"></script>
+<script src="config.js?v=20261204c"></script>
+<script src="app.js?v=20261204c"></script>
 </body>
 </html>

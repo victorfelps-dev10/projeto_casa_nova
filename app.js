@@ -73,9 +73,19 @@ const ICON={
 const TOTAL=Object.keys(ITEM).length;
 $('plan').innerHTML=ROOMS.map((r,i)=>`<button class="room" style="grid-area:${r.id}" data-room="${r.id}"><span class="rn">0${i+1}</span><b>${r.nome}</b><span><small id="c-${r.id}">${r.itens.length} itens</small><span class="bar"><i id="b-${r.id}"></i></span></span></button>`).join('');
 let num=0;
-$('secoes').innerHTML=ROOMS.map((r,i)=>`<section class="sec" id="sec-${r.id}"><div class="sec-t"><h3 class="display">${r.nome}</h3><span class="count" id="s-${r.id}"></span></div><div class="grid">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div class="top"><span>${String(++num).padStart(2,'0')}</span><span>${r.nome}</span></div><div class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div><h4>${esc(n)}</h4>${d?`<p>${esc(d)}</p>`:''}<div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Não encontramos nenhum presente com esse nome.</p>';
-$('plan').addEventListener('click',e=>{const b=e.target.closest('.room');if(b)$('sec-'+b.dataset.room).scrollIntoView({behavior:'smooth'})});
-document.querySelectorAll('.toolbar .chip').forEach(c=>c.addEventListener('click',()=>{filtro=c.dataset.f;document.querySelectorAll('.toolbar .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}));
+const ST={
+  livre:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="m5.2 8.2 1.9 1.9 3.7-4"/></svg>',
+  ocupado:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>',
+  meu:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2.5 10.3 2.5 6.3A2.8 2.8 0 0 1 8 5a2.8 2.8 0 0 1 5.5 1.3c0 4-5.5 7.2-5.5 7.2Z"/></svg>'};
+const ARROW_L='<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>';
+$('filtros').innerHTML=[{id:'todos',nome:'Todos'},...ROOMS].map(r=>`<button class="chip" data-f="${r.id}" aria-pressed="${r.id==='todos'}">${r.nome}</button>`).join('');
+$('secoes').innerHTML=ROOMS.map((r,i)=>`<section class="sec" id="sec-${r.id}"><div class="sec-t"><div><h3 class="display">${r.nome}</h3><span class="count" id="s-${r.id}"></span></div><div class="nav"><button class="navb" data-scroll="-1" data-room="${r.id}" aria-label="Itens anteriores de ${r.nome}">${ARROW_L}</button><button class="navb" data-scroll="1" data-room="${r.id}" aria-label="Próximos itens de ${r.nome}">${ARROW}</button></div></div><div class="row" id="row-${r.id}" tabindex="0" aria-label="Itens de ${r.nome}">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div class="top"><span class="num">${String(++num).padStart(2,'0')}</span><span class="st"></span></div><div class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div><h4>${esc(n)}</h4>${d?`<p>${esc(d)}</p>`:''}<div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Não encontramos nenhum presente com esse nome.</p>';
+function filtrar(f){filtro=f;document.querySelectorAll('#filtros .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));render()}
+$('filtros').addEventListener('click',e=>{const c=e.target.closest('[data-f]');if(c)filtrar(c.dataset.f)});
+$('plan').addEventListener('click',e=>{const b=e.target.closest('.room');if(!b)return;filtrar(b.dataset.room);$('lista').scrollIntoView({behavior:'smooth'})});
+$('secoes').addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(!b)return;const row=$('row-'+b.dataset.room),card=row.querySelector('.item:not([hidden])');
+  row.scrollBy({left:(+b.dataset.scroll)*((card?card.offsetWidth:280)+16)*(innerWidth<600?1:2),behavior:'smooth'})});
+$('secoes').addEventListener('keydown',e=>{const row=e.target.closest('.row');if(!row||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();row.scrollBy({left:(e.key==='ArrowRight'?1:-1)*296,behavior:'smooth'})});
 $('busca').addEventListener('input',e=>{busca=e.target.value.trim().toLowerCase();render()});
 
 function render(){
@@ -86,15 +96,17 @@ function render(){
       const el=document.querySelector(`.item[data-id="${id}"]`),t=reservados.has(id),mine=t&&!!minhas[id];if(t)n++;
       el.classList.toggle('taken',t&&!mine);el.classList.toggle('mine',mine);
       const who=el.querySelector('.who'),act=el.querySelector('.act');
-      who.textContent=mine?'Você vai dar este presente':t?(owner&&adminRes[id]?'Escolhido por '+adminRes[id].convidado:'Já escolhido'):'';
+      const st=el.querySelector('.st');st.className='st '+(mine?'s-meu':t?'s-ocupado':'s-livre');
+      st.innerHTML=(mine?ST.meu:t?ST.ocupado:ST.livre)+'<span>'+(mine?'Seu presente':t?'Ocupado':'Disponível')+'</span>';
+      who.textContent=t&&!mine&&owner&&adminRes[id]?'Escolhido por '+adminRes[id].convidado:'';
       act.innerHTML=mine?`<span class="buy"><span class="tag">Comprar online</span><a class="link" href="${esc(linkCompra(id))}" target="_blank" rel="noopener noreferrer">Ver sugestão de loja ${ARROW}</a></span><button class="link muted" data-acao="cancelar" data-id="${id}">Desistir</button>`:
         t?(owner?`<button class="link muted" data-acao="liberar" data-id="${id}">Liberar item</button>`:''):
         `<button class="link" data-acao="reservar" data-id="${id}" ${loaded?'':'disabled'}>Quero presentear ${ARROW}</button>`;
       const txt=(ITEM[id].nome+' '+ITEM[id].dica).toLowerCase();
-      const show=(!busca||txt.includes(busca))&&(filtro==='todos'||(filtro==='livres'&&!t)||(filtro==='meus'&&mine));
+      const show=!busca||txt.includes(busca);
       el.hidden=!show;if(show)vis++;
     }
-    $('sec-'+r.id).hidden=!vis;
+    $('sec-'+r.id).hidden=!vis||(filtro!=='todos'&&filtro!==r.id);
     tot+=n;
     $('c-'+r.id).textContent=`${n}/${r.itens.length} escolhidos`;
     $('s-'+r.id).textContent=`${r.itens.length-n} de ${r.itens.length} disponíveis`;
