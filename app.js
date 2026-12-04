@@ -75,7 +75,7 @@ $('plan').innerHTML=ROOMS.map((r,i)=>`<button class="room" style="grid-area:${r.
 let num=0;
 $('secoes').innerHTML=ROOMS.map((r,i)=>`<section class="sec" id="sec-${r.id}"><div class="sec-t"><h3 class="display">${r.nome}</h3><span class="count" id="s-${r.id}"></span></div><div class="grid">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div class="top"><span>${String(++num).padStart(2,'0')}</span><span>${r.nome}</span></div><div class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div><h4>${esc(n)}</h4>${d?`<p>${esc(d)}</p>`:''}<div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Não encontramos nenhum presente com esse nome.</p>';
 $('plan').addEventListener('click',e=>{const b=e.target.closest('.room');if(b)$('sec-'+b.dataset.room).scrollIntoView({behavior:'smooth'})});
-document.querySelectorAll('.tools .chip').forEach(c=>c.addEventListener('click',()=>{filtro=c.dataset.f;document.querySelectorAll('.tools .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}));
+document.querySelectorAll('.toolbar .chip').forEach(c=>c.addEventListener('click',()=>{filtro=c.dataset.f;document.querySelectorAll('.toolbar .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}));
 $('busca').addEventListener('input',e=>{busca=e.target.value.trim().toLowerCase();render()});
 
 function render(){
