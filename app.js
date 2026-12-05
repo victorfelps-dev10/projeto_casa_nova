@@ -3,11 +3,11 @@
 // [id, nome, detalhe]. O id identifica a reserva no banco: não troque o id de um item já reservado.
 const ROOMS=[
  {id:'cozinha',nome:'Cozinha',itens:[
-  ['panelas','Jogo de panelas','11 peças, antiaderente'],['airfryer','Air fryer','Philips Walita 6,2 L'],
-  ['liquidificador','Liquidificador','Mondial Turbo Power 550 W'],['pratos','Jogo de jantar','12 peças, cerâmica'],
+  ['panelas','Jogo de panelas','Antiaderente, com panela de pressão'],['airfryer','Air fryer','Philips Walita 6,2 L'],
+  ['liquidificador','Liquidificador','Mondial Turbo Power 550 W'],['pratos','Jogo de jantar','20 peças em cerâmica, jantar e chá'],
   ['potes','Conjunto de potes herméticos','8 potes, 3 tamanhos'],['frigideira','Kit de frigideiras','Inox, 28 e 30 cm'],
-  ['talheres','Faqueiro','24 peças, inox'],['copos','Copos e xícaras','Jogo de copos + xícaras com pires'],
-  ['facas','Facas e tábua de corte','6 facas inox + tábua'],['assadeiras','Assadeiras de vidro','Kit com 3'],
+  ['talheres','Faqueiro','24 peças, inox'],
+  ['facas','Facas e tábua de corte','6 facas inox + tábua'],
   ['utensilios','Utensílios e panos de prato','Kit 12 peças em silicone + panos'],['cafeteira','Cafeteira elétrica','Britânia, 18 cafezinhos']]},
  {id:'sala',nome:'Sala',itens:[
   ['tapete-sala','Tapete para sala',''],['ventilador','Ventilador de coluna',''],['rack','Rack ou painel de TV',''],
@@ -26,16 +26,14 @@ const ROOMS=[
 const ML='https://www.mercadolivre.com.br/',LS='https://lista.mercadolivre.com.br/',IMG='https://http2.mlstatic.com/D_NQ_NP_';
 const AZ='https://www.amazon.com.br/dp/',AIMG='https://m.media-amazon.com/images/I/';
 const PROD={
-  panelas:{links:[['Ver produto',ML+'jogo-de-panelas-amazon-basics-11-pecas-antiaderente/p/MLB2100533548']],img:IMG+'858855-CBT115140383749_072026-O.webp',ref:502.29},
+  panelas:{links:[['Ver produto',AZ+'B078MQNKYJ']]},
   airfryer:{links:[['Ver produto',AZ+'B0D98WR6YM']],img:AIMG+'51EASto3heL._AC_SL500_.jpg',ref:378.01},
   liquidificador:{links:[['Ver produto',AZ+'B07QK91PTZ']],img:AIMG+'71KFAoTV+hL._AC_SL500_.jpg',ref:90.86},
-  pratos:{links:[['Ver produto',ML+'conjunto-de-loucas-amazon-basics-gres-vitrificado-12-pecas/p/MLB2094571724']],img:IMG+'809856-CBT116797414184_092026-O.webp',ref:691.90},
+  pratos:{links:[['Ver produto','https://www.magazineluiza.com.br/aparelho-de-jantar-e-cha-20-pecas-biona-de-ceramica-redondo-bege-e-preto-donna/p/237797700/ud/apja/']],img:'https://a-static.mlcdn.com.br/470x352/aparelho-de-jantar-e-cha-20-pecas-biona-de-ceramica-redondo-bege-e-preto-donna/magazineluiza/237797700/c7dad91766ef458685f9e152b00c1ec4.jpg',ref:185.90},
   potes:{links:[['Ver produto',ML+'kit-com-8-potes-hermeticos-3-tamanhos-450ml-1000ml-1500ml/up/MLBU3658599076']],img:IMG+'832791-MLB99889922962_122025-O-kit-com-8-potes-hermeticos-3-tamanhos-450ml-1000ml-1500ml.webp',ref:125},
   frigideira:{links:[['Ver produto',ML+'kit-2-frigideiras-gp-inox-supreme-corpo-triplo-28-e-30cm-gp/up/MLBU5682523933']],img:IMG+'776582-MLB120373040293_102026-O-kit-2-frigideiras-gp-inox-supreme-corpo-triplo-28-e-30cm-gp.webp',ref:453.04},
   talheres:{links:[['Ver produto',ML+'faqueiro-24-pecas-aco-inox-amazonas-tramontina-4-pessoas-cor-prateado/p/MLB42891946']],img:IMG+'898174-MLA80285363190_112024-O.webp',ref:427.91},
-  copos:{links:[['Copos',ML+'conjunto-copo-amazon-nadir-multiuso-190ml-transparente-48un/p/MLB26029916'],['Xícaras',LS+'jogo-xicaras-com-pires']],img:IMG+'752854-MLA93595927628_102025-O.webp'},
   facas:{links:[['Ver produto',ML+'kit-com-tabua-de-corte-polietileno-e-6-facas-de-aco-inox/up/MLBU3455256976']],img:IMG+'714178-MLB93287920070_092025-O-kit-com-tabua-de-corte-polietileno-e-6-facas-de-aco-inox.webp'},
-  assadeiras:{links:[['Ver opções',LS+'kit-assadeiras-de-vidro-3-pecas']]},
   utensilios:{links:[['Utensílios',AZ+'B0GZ8DHV31'],['Panos de prato',ML+'jogo-4-panos-de-prato-floral-para-louca/p/MLB2072913759']],img:AIMG+'51Zycpf4ejL._AC_SL500_.jpg',ref:76.13},
   cafeteira:{links:[['Ver produto',AZ+'B0CWLN6BQF']],img:AIMG+'515I8adwatL._AC_SL500_.jpg',ref:98.99},
   'tapete-sala':{links:[['Ver opções',LS+'tapete-para-sala']]},
@@ -58,6 +56,8 @@ const PROD={
   ferro:{links:[['Ver opções',LS+'ferro-de-vapor']]},
   tabua:{links:[['Ver opções',LS+'tabua-de-passar']]}
 };
+// Eletroportáteis: a casa é 220V
+const V220=new Set(['airfryer','liquidificador','cafeteira','ventilador','aspirador','ferro']);
 const VALS=[100,150,200,300];
 const MIN_PIX=100; // valor mínimo do Pix, em reais
 const prod=id=>PROD[id]||{links:[['Ver opções',LS+encodeURIComponent(ITEM[id].nome.toLowerCase().replace(/\s+/g,'-'))]]};
@@ -107,7 +107,7 @@ const ST={
   meu:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2.5 10.3 2.5 6.3A2.8 2.8 0 0 1 8 5a2.8 2.8 0 0 1 5.5 1.3c0 4-5.5 7.2-5.5 7.2Z"/></svg>'};
 const ARROW_L='<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>';
 $('filtros').innerHTML=[{id:'todos',nome:'Todos'},...ROOMS].map(r=>`<button class="chip" data-f="${r.id}" aria-pressed="${r.id==='todos'}">${r.nome}</button>`).join('');
-$('secoes').innerHTML=ROOMS.map((r,i)=>`<section class="sec" id="sec-${r.id}"><div class="sec-t"><div><h3 class="display">${r.nome}</h3><span class="count" id="s-${r.id}"></span></div><div class="nav"><button class="navb" data-scroll="-1" data-room="${r.id}" aria-label="Itens anteriores de ${r.nome}">${ARROW_L}</button><button class="navb" data-scroll="1" data-room="${r.id}" aria-label="Próximos itens de ${r.nome}">${ARROW}</button></div></div><div class="row" id="row-${r.id}" tabindex="0" aria-label="Itens de ${r.nome}">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div class="top"><span class="num">${String(++num).padStart(2,'0')}</span><span class="st"></span></div>${prod(id).img?`<div class="ph"><img src="${esc(prod(id).img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div>`:`<div class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div>`}<h4>${esc(n)}</h4>${d?`<p>${esc(d)}</p>`:''}${prod(id).ref?`<p class="ref">Referência: ${brl(prod(id).ref)}</p>`:''}<div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Não encontramos nenhum presente com esse nome.</p>';
+$('secoes').innerHTML=ROOMS.map((r,i)=>`<section class="sec" id="sec-${r.id}"><div class="sec-t"><div><h3 class="display">${r.nome}</h3><span class="count" id="s-${r.id}"></span></div><div class="nav"><button class="navb" data-scroll="-1" data-room="${r.id}" aria-label="Itens anteriores de ${r.nome}">${ARROW_L}</button><button class="navb" data-scroll="1" data-room="${r.id}" aria-label="Próximos itens de ${r.nome}">${ARROW}</button></div></div><div class="row" id="row-${r.id}" tabindex="0" aria-label="Itens de ${r.nome}">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div class="top"><span class="num">${String(++num).padStart(2,'0')}</span><span class="st"></span></div>${prod(id).img?`<div class="ph"><img src="${esc(prod(id).img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div>`:`<div class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div>`}<h4>${esc(n)}</h4>${d?`<p>${esc(d)}</p>`:''}${prod(id).ref?`<p class="ref">Referência: ${brl(prod(id).ref)}</p>`:''}${V220.has(id)?'<p class="volt"><span class="tag">220V</span> Escolha a versão 220V</p>':''}<div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Não encontramos nenhum presente com esse nome.</p>';
 function filtrar(f){filtro=f;document.querySelectorAll('#filtros .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));render()}
 $('filtros').addEventListener('click',e=>{const c=e.target.closest('[data-f]');if(c)filtrar(c.dataset.f)});
 $('plan').addEventListener('click',e=>{const b=e.target.closest('.room');if(!b)return;filtrar(b.dataset.room);$('lista').scrollIntoView({behavior:'smooth'})});
@@ -170,6 +170,7 @@ function abrirReserva(id){
   if(pr.img){const im=document.createElement('img');im.src=pr.img;im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>{box.hidden=true};box.appendChild(im)}
   $('dlgRef').textContent=pr.ref?'Preço de referência: '+brl(pr.ref)+' (pode variar na loja).':'Escolha o modelo que preferir:';
   $('dlgLinks').innerHTML=linksHTML(id);
+  $('dlgVolt').hidden=!V220.has(id);
   dlgValor=valorSugerido(id);$('dlgValor').value=dlgValor.toFixed(2).replace('.',',');$('dlgValorErro').textContent='';
   $('dlgNome').value=store.get('nome','');$('dlgRecado').value='';
   setModo('online');$('dlg').showModal();

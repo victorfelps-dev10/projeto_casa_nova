@@ -293,6 +293,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
 #dlgQr{width:180px;min-height:60px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute)}#dlgQr img,#dlgQr canvas{width:180px!important;height:180px!important}
 .dqr small{font-size:12px;color:var(--mute);text-align:center}
 .dlg .erro{color:#c2361b}
+.volt{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:12px;font-weight:600;color:var(--ink)}.dlg .volt{margin:0 0 10px}.volt[hidden]{display:none}
 .dlg .copy .primary{width:auto;margin:0;flex:none}.dlg .copy{width:100%}
 .dlg .back{display:block;margin:14px auto 0}
 .toast{position:fixed;z-index:30;right:24px;bottom:24px;max-width:min(430px,calc(100vw - 48px));padding:16px 20px;background:var(--ink);color:#fff;box-shadow:0 12px 38px rgba(20,30,25,.2);font-size:14px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
@@ -311,6 +312,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
     </div>
     <div class="panel" id="modoOnline">
       <p class="ref" id="dlgRef"></p>
+      <p class="volt" id="dlgVolt" hidden><span class="tag">220V</span> Atenção: a casa é 220V. Escolha essa voltagem na loja.</p>
       <div class="buy" id="dlgLinks"></div>
     </div>
     <div class="panel" id="modoPix" hidden>
@@ -326,7 +328,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="config.js?v=20261205b"></script>
-<script src="app.js?v=20261205b"></script>
+<script src="config.js?v=20261205c"></script>
+<script src="app.js?v=20261205c"></script>
 </body>
 </html>
