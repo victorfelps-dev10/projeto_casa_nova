@@ -36,25 +36,25 @@ const PROD={
   facas:{links:[['Ver produto',ML+'kit-com-tabua-de-corte-polietileno-e-6-facas-de-aco-inox/up/MLBU3455256976']],img:IMG+'714178-MLB93287920070_092025-O-kit-com-tabua-de-corte-polietileno-e-6-facas-de-aco-inox.webp'},
   utensilios:{links:[['Utensílios',AZ+'B0GZ8DHV31'],['Panos de prato',ML+'jogo-4-panos-de-prato-floral-para-louca/p/MLB2072913759']],img:AIMG+'51Zycpf4ejL._AC_SL500_.jpg',ref:76.13},
   cafeteira:{links:[['Ver produto',AZ+'B0CWLN6BQF']],img:AIMG+'515I8adwatL._AC_SL500_.jpg',ref:98.99},
-  'tapete-sala':{links:[['Ver opções',LS+'tapete-para-sala']]},
-  ventilador:{links:[['Ver produto',AZ+'B0FSFVSDFY']]},
-  rack:{links:[['Ver opções',LS+'rack-com-painel']]},
-  'cortina-sala':{links:[['Ver opções',LS+'cortinas-sala']]},
-  luminaria:{links:[['Ver opções',LS+'luminarias-sala']]},
-  lencol:{links:[['Ver opções',LS+'jogo-de-cama-casal']]},
+  'tapete-sala':{links:[['Ver opções',LS+'tapete-para-sala']],img:'https://http2.mlstatic.com/D_Q_NP_2X_791324-MLA108503973845_032026-E.webp'},
+  ventilador:{links:[['Ver produto',AZ+'B0FSFVSDFY']],img:'img/ventilador.png'},
+  rack:{links:[['Ver opções',LS+'rack-com-painel']],img:'https://http2.mlstatic.com/D_NQ_2X_676748-MLB121470204307_112026-OO.webp'},
+  'cortina-sala':{links:[['Ver opções',LS+'cortinas-sala']],img:'https://http2.mlstatic.com/D_NQ_728960-MLB54668605176_032023-V.webp'},
+  luminaria:{links:[['Ver opções',LS+'luminarias-sala']],img:'https://http2.mlstatic.com/D_Q_NP_2X_642862-MLB114399449596_082026-E.webp'},
+  lencol:{links:[['Ver opções',LS+'jogo-de-cama-casal']],img:'https://http2.mlstatic.com/D_NQ_2X_846846-MLB117954451652_102026-OO.webp'},
   edredom:{links:[['Ver produto',ML+'edredom-amazon-basics-queen-refrescante-rosa/p/MLB2116637585']],img:IMG+'876186-CBT116335528956_092026-O.webp',ref:478.17},
-  travesseiros:{links:[['Ver opções',LS+'kit-travesseiros']]},
+  travesseiros:{links:[['Ver opções',LS+'kit-travesseiros']],img:'https://http2.mlstatic.com/D_NQ_2X_774639-MLA100083759943_122025-OO.webp'},
   'cortina-quarto':{links:[['Cortina blackout','https://produto.mercadolivre.com.br/MLB-6937812500-cortinas-amazon-basics-100-blackout-132x213cm-bege-2-pain-_JM'],['Cabides',LS+'kit-cabides']],img:IMG+'685132-CBT113050655267_062026-O-cortinas-amazon-basics-100-blackout-132x213cm-bege-2-pain.webp',ref:321.40},
   cabeceira:{links:[['Ver produto',ML+'mesa-de-cabeceira-nicho-e-gaveta-criado-mud-quarto-sala-pintura-uv-texturizada-cinamomo/p/MLB68296397?pdp_filters=item_id%3AMLB6639523334']],img:IMG+'770942-MLA109706950460_042026-O.webp',ref:78.90},
-  'toalhas-banho':{links:[['Ver opções',LS+'jogo-de-toalha']]},
-  organizador:{links:[['Ver opções',LS+'armario-banheiro']]},
+  'toalhas-banho':{links:[['Ver opções',LS+'jogo-de-toalha']],img:'https://http2.mlstatic.com/D_NQ_2X_641223-MLB121780552295_112026-OO.webp'},
+  organizador:{links:[['Ver opções',LS+'armario-banheiro']],img:'https://http2.mlstatic.com/D_NQ_2X_936038-MLA99524423948_122025-OO.webp'},
   'kit-banheiro':{links:[['Acessórios',ML+'kit-3-acessorios-banheiro-completo-premium-com-dispenser/up/MLBU5410976595'],['Tapetes',ML+'conjunto-tapetes-para-banheiro-base-antiderrapante-9-pecas/up/MLBU4394003408']],img:IMG+'939783-MLB117426333468_102026-O-kit-3-acessorios-banheiro-completo-premium-com-dispenser.webp'},
-  cesto:{links:[['Ver opções',LS+'kit-cesto-de-roupa-e-lixo-de-banheiro']]},
+  cesto:{links:[['Ver opções',LS+'kit-cesto-de-roupa-e-lixo-de-banheiro']],img:'https://http2.mlstatic.com/D_NQ_742528-MLB107251888439_022026-V.webp'},
   varal:{links:[['Ver produto',ML+'varal-de-chao-com-abas-dobravel-aco-reforcado-compacto-para-apartamento-lavanderia-ate-20kgs-maxi-easy-branco/p/MLB79371737?pdp_filters=item_id%3AMLB5311751413']],img:IMG+'893061-MLA116209943224_092026-O.webp',ref:74.12},
   mop:{links:[['Ver produto',ML+'mop-giratorio-fit-balde-limpeza-geral-8l-multiuso-clean-techcor-cinza/p/MLB47366087?pdp_filters=item_id%3AMLB8059225194']],img:IMG+'950348-MLA99421513400_112025-O.webp',ref:78.98},
   aspirador:{links:[['Ver produto','https://www.magazineluiza.com.br/aspirador-de-po-vertical-britania-filtro-ciclone-1500w-bas1500v/p/he88k8gg74/ep/apdv/?seller_id=britaniaoficial']],img:'https://a-static.mlcdn.com.br/470x352/aspirador-de-po-vertical-britania-filtro-ciclone-1500w-bas1500v/britaniaoficial/21971/4311481ece06ba86096530213df337ed.jpeg',ref:159.90},
-  ferro:{links:[['Ver produto',AZ+'B0FFDBR4J4']]},
-  tabua:{links:[['Ver opções',LS+'tabua-de-passar']]}
+  ferro:{links:[['Ver produto',AZ+'B0FFDBR4J4']],img:'img/ferro.png'},
+  tabua:{links:[['Ver opções',LS+'tabua-de-passar']],img:'https://http2.mlstatic.com/D_NQ_2X_882788-MLB119668978178_112026-OO.webp'}
 };
 // Eletroportáteis: a casa é 220V
 const V220=new Set(['airfryer','liquidificador','cafeteira','ventilador','aspirador','ferro']);
@@ -107,7 +107,7 @@ const ST={
   meu:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2.5 10.3 2.5 6.3A2.8 2.8 0 0 1 8 5a2.8 2.8 0 0 1 5.5 1.3c0 4-5.5 7.2-5.5 7.2Z"/></svg>'};
 const ARROW_L='<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>';
 $('filtros').innerHTML=[{id:'todos',nome:'Todos'},...ROOMS].map(r=>`<button class="chip" data-f="${r.id}" aria-pressed="${r.id==='todos'}">${r.nome}</button>`).join('');
-$('secoes').innerHTML=ROOMS.map((r,i)=>`<section class="sec" id="sec-${r.id}"><div class="sec-t"><div><h3 class="display">${r.nome}</h3><span class="count" id="s-${r.id}"></span></div><div class="nav"><button class="navb" data-scroll="-1" data-room="${r.id}" aria-label="Itens anteriores de ${r.nome}">${ARROW_L}</button><button class="navb" data-scroll="1" data-room="${r.id}" aria-label="Próximos itens de ${r.nome}">${ARROW}</button></div></div><div class="row" id="row-${r.id}" tabindex="0" aria-label="Itens de ${r.nome}">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div class="top"><span class="num">${String(++num).padStart(2,'0')}</span><span class="st"></span></div>${prod(id).img?`<div class="ph"><img src="${esc(prod(id).img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div>`:`<div class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div>`}<h4>${esc(n)}</h4>${d?`<p>${esc(d)}</p>`:''}${prod(id).ref?`<p class="ref">Referência: ${brl(prod(id).ref)}</p>`:''}${V220.has(id)?'<p class="volt"><span class="tag">220V</span> Escolha a versão 220V</p>':''}<div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Não encontramos nenhum presente com esse nome.</p>';
+$('secoes').innerHTML=ROOMS.map((r,i)=>`<section class="sec" id="sec-${r.id}"><div class="sec-t"><div><h3 class="display">${r.nome}</h3><span class="count" id="s-${r.id}"></span></div><div class="nav"><button class="navb" data-scroll="-1" data-room="${r.id}" aria-label="Itens anteriores de ${r.nome}">${ARROW_L}</button><button class="navb" data-scroll="1" data-room="${r.id}" aria-label="Próximos itens de ${r.nome}">${ARROW}</button></div></div><div class="row" id="row-${r.id}" tabindex="0" aria-label="Itens de ${r.nome}">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div class="top"><span class="num">${String(++num).padStart(2,'0')}</span><span class="st"></span></div>${prod(id).img?`<div class="ph"><img src="${esc(prod(id).img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg>${prod(id).links[0][0]==='Ver opções'?'<span class="ilus">Imagem ilustrativa</span>':''}</div>`:`<div class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div>`}<h4>${esc(n)}</h4>${d?`<p>${esc(d)}</p>`:''}${prod(id).ref?`<p class="ref">Referência: ${brl(prod(id).ref)}</p>`:''}${V220.has(id)?'<p class="volt"><span class="tag">220V</span> Escolha a versão 220V</p>':''}<div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Não encontramos nenhum presente com esse nome.</p>';
 function filtrar(f){filtro=f;document.querySelectorAll('#filtros .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));render()}
 $('filtros').addEventListener('click',e=>{const c=e.target.closest('[data-f]');if(c)filtrar(c.dataset.f)});
 $('plan').addEventListener('click',e=>{const b=e.target.closest('.room');if(!b)return;filtrar(b.dataset.room);$('lista').scrollIntoView({behavior:'smooth'})});
