@@ -10,7 +10,7 @@ const ROOMS=[
   ['facas','Facas e tábua de corte','6 facas inox + tábua'],
   ['utensilios','Utensílios e panos de prato','Kit 12 peças em silicone + panos'],['cafeteira','Cafeteira elétrica','Britânia, 18 cafezinhos']]},
  {id:'sala',nome:'Sala',itens:[
-  ['tapete-sala','Tapete para sala',''],['ventilador','Ventilador de coluna',''],['rack','Rack ou painel de TV',''],
+  ['tapete-sala','Tapete para sala',''],['ventilador','Ventilador de coluna','Britânia BVC31A, 30 cm, 220V'],['rack','Rack ou painel de TV',''],
   ['cortina-sala','Cortina',''],['luminaria','Luminária','']]},
  {id:'quarto',nome:'Quarto',itens:[
   ['lencol','Jogo de cama','Casal'],['edredom','Edredom casal',''],['travesseiros','Kit de travesseiros',''],
@@ -20,7 +20,7 @@ const ROOMS=[
   ['kit-banheiro','Acessórios e tapete','Kit de acessórios + tapetes antiderrapantes'],['cesto','Cesto de roupa suja e lixeira','']]},
  {id:'lavanderia',nome:'Lavanderia',itens:[
   ['varal','Varal de chão','Com abas, aço, até 20 kg'],['mop','Mop giratório','Balde de 8 L'],['aspirador','Aspirador vertical','Britânia 1500 W, filtro ciclone'],
-  ['ferro','Ferro de passar a vapor',''],['tabua','Tábua de passar','']]}
+  ['ferro','Ferro de passar a vapor','Black+Decker FX1050, 1200 W, 220V'],['tabua','Tábua de passar','']]}
 ];
 // Onde comprar: links (rótulo, url), foto do produto e preço de referência (consultados em 05/12/2026; podem mudar). Links da Amazon sem parâmetros de rastreamento.
 const ML='https://www.mercadolivre.com.br/',LS='https://lista.mercadolivre.com.br/',IMG='https://http2.mlstatic.com/D_NQ_NP_';
