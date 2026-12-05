@@ -3,10 +3,10 @@
 // [id, nome, detalhe]. O id identifica a reserva no banco: não troque o id de um item já reservado.
 const ROOMS=[
  {id:'cozinha',nome:'Cozinha',itens:[
-  ['panelas','Jogo de panelas','Antiaderente, com panela de pressão'],['airfryer','Air fryer','Philips Walita 6,2 L'],
+  ['panelas','Jogo de panelas','10 peças, antiaderente, tampa de vidro'],['airfryer','Air fryer','Philips Walita 6,2 L'],
   ['liquidificador','Liquidificador','Mondial Turbo Power 550 W'],['pratos','Jogo de jantar','20 peças em cerâmica, jantar e chá'],
-  ['potes','Conjunto de potes herméticos','8 potes, 3 tamanhos'],['frigideira','Kit de frigideiras','Inox, 28 e 30 cm'],
-  ['talheres','Faqueiro','24 peças, inox'],
+  ['potes','Conjunto de potes herméticos','12 potes em acrílico, empilháveis'],['frigideira','Kit de frigideiras','Tramontina, frigideira + tapioqueira'],
+  ['talheres','Faqueiro','Tramontina Búzios, 24 peças'],
   ['facas','Facas e tábua de corte','6 facas inox + tábua'],
   ['utensilios','Utensílios e panos de prato','Kit 12 peças em silicone + panos'],['cafeteira','Cafeteira elétrica','Britânia, 18 cafezinhos']]},
  {id:'sala',nome:'Sala',itens:[
@@ -14,30 +14,30 @@ const ROOMS=[
   ['cortina-sala','Cortina',''],['luminaria','Luminária','']]},
  {id:'quarto',nome:'Quarto',itens:[
   ['lencol','Jogo de cama','Casal'],['edredom','Edredom casal',''],['travesseiros','Kit de travesseiros',''],
-  ['cortina-quarto','Cortina blackout e cabides',''],['cabeceira','Mesa de cabeceira','']]},
+  ['cortina-quarto','Cortina blackout e cabides',''],['cabeceira','Mesa de cabeceira','Com nicho e gaveta']]},
  {id:'banheiro',nome:'Banheiro',itens:[
   ['toalhas-banho','Jogo de toalhas',''],['organizador','Armário de banheiro',''],
   ['kit-banheiro','Acessórios e tapete','Kit de acessórios + tapetes antiderrapantes'],['cesto','Cesto de roupa suja e lixeira','']]},
  {id:'lavanderia',nome:'Lavanderia',itens:[
-  ['varal','Varal de chão',''],['mop','Mop giratório',''],['aspirador','Aspirador vertical',''],
+  ['varal','Varal de chão','Com abas, aço, até 20 kg'],['mop','Mop giratório','Balde de 8 L'],['aspirador','Aspirador vertical','Britânia 1500 W, filtro ciclone'],
   ['ferro','Ferro de passar a vapor',''],['tabua','Tábua de passar','']]}
 ];
 // Onde comprar: links (rótulo, url), foto do produto e preço de referência (consultados em 05/12/2026; podem mudar). Links da Amazon sem parâmetros de rastreamento.
 const ML='https://www.mercadolivre.com.br/',LS='https://lista.mercadolivre.com.br/',IMG='https://http2.mlstatic.com/D_NQ_NP_';
 const AZ='https://www.amazon.com.br/dp/',AIMG='https://m.media-amazon.com/images/I/';
 const PROD={
-  panelas:{links:[['Ver produto',AZ+'B078MQNKYJ']]},
+  panelas:{links:[['Ver produto',ML+'jogo-de-panelas-antiaderente-10-pecas-teflon-com-tampa-vidr-disegno-black-gold/p/MLB70444180?pdp_filters=item_id%3AMLB5235391563']],img:IMG+'862880-MLA112396653429_052026-O.webp',ref:137.65},
   airfryer:{links:[['Ver produto',AZ+'B0D98WR6YM']],img:AIMG+'51EASto3heL._AC_SL500_.jpg',ref:378.01},
   liquidificador:{links:[['Ver produto',AZ+'B07QK91PTZ']],img:AIMG+'71KFAoTV+hL._AC_SL500_.jpg',ref:90.86},
   pratos:{links:[['Ver produto','https://www.magazineluiza.com.br/aparelho-de-jantar-e-cha-20-pecas-biona-de-ceramica-redondo-bege-e-preto-donna/p/237797700/ud/apja/']],img:'https://a-static.mlcdn.com.br/470x352/aparelho-de-jantar-e-cha-20-pecas-biona-de-ceramica-redondo-bege-e-preto-donna/magazineluiza/237797700/c7dad91766ef458685f9e152b00c1ec4.jpg',ref:185.90},
-  potes:{links:[['Ver produto',ML+'kit-com-8-potes-hermeticos-3-tamanhos-450ml-1000ml-1500ml/up/MLBU3658599076']],img:IMG+'832791-MLB99889922962_122025-O-kit-com-8-potes-hermeticos-3-tamanhos-450ml-1000ml-1500ml.webp',ref:125},
-  frigideira:{links:[['Ver produto',ML+'kit-2-frigideiras-gp-inox-supreme-corpo-triplo-28-e-30cm-gp/up/MLBU5682523933']],img:IMG+'776582-MLB120373040293_102026-O-kit-2-frigideiras-gp-inox-supreme-corpo-triplo-28-e-30cm-gp.webp',ref:453.04},
-  talheres:{links:[['Ver produto',ML+'faqueiro-24-pecas-aco-inox-amazonas-tramontina-4-pessoas-cor-prateado/p/MLB42891946']],img:IMG+'898174-MLA80285363190_112024-O.webp',ref:427.91},
+  potes:{links:[['Ver produto',ML+'kit-12-potes-hermeticos-acrilico-transparente-quadrado-porta-mantimento-livre-de-bpa-free-resistentes-cozinha-multiuso-tampa-de-super-vedacao-empilhaveis-envio-bem-embalado-para-maior-protecao/p/MLB68340345?pdp_filters=item_id%3AMLB4618961199']],img:IMG+'996668-MLA118583969428_102026-O.webp',ref:99.90},
+  frigideira:{links:[['Ver produto',ML+'jogo-frigideira-tapioqueira-tramontina-antiaderente-sem-oleo/up/MLBU2331575398?pdp_filters=item_id%3AMLB3724102353']],img:IMG+'969141-MLB76819715171_062024-O-jogo-frigideira-tapioqueira-tramontina-antiaderente-sem-oleo.webp',ref:71.39},
+  talheres:{links:[['Ver produto',ML+'faqueiro-tramontina-buzios-em-aco-inox-com-detalhe-24-pecas/p/MLB37988695?pdp_filters=item_id%3AMLB5473388419']],img:IMG+'822867-MLA117685125566_102026-O.webp',ref:69.75},
   facas:{links:[['Ver produto',ML+'kit-com-tabua-de-corte-polietileno-e-6-facas-de-aco-inox/up/MLBU3455256976']],img:IMG+'714178-MLB93287920070_092025-O-kit-com-tabua-de-corte-polietileno-e-6-facas-de-aco-inox.webp'},
   utensilios:{links:[['Utensílios',AZ+'B0GZ8DHV31'],['Panos de prato',ML+'jogo-4-panos-de-prato-floral-para-louca/p/MLB2072913759']],img:AIMG+'51Zycpf4ejL._AC_SL500_.jpg',ref:76.13},
   cafeteira:{links:[['Ver produto',AZ+'B0CWLN6BQF']],img:AIMG+'515I8adwatL._AC_SL500_.jpg',ref:98.99},
   'tapete-sala':{links:[['Ver opções',LS+'tapete-para-sala']]},
-  ventilador:{links:[['Ver opções',LS+'ventilador-de-coluna']]},
+  ventilador:{links:[['Ver produto',AZ+'B0FSFVSDFY']]},
   rack:{links:[['Ver opções',LS+'rack-com-painel']]},
   'cortina-sala':{links:[['Ver opções',LS+'cortinas-sala']]},
   luminaria:{links:[['Ver opções',LS+'luminarias-sala']]},
@@ -45,15 +45,15 @@ const PROD={
   edredom:{links:[['Ver produto',ML+'edredom-amazon-basics-queen-refrescante-rosa/p/MLB2116637585']],img:IMG+'876186-CBT116335528956_092026-O.webp',ref:478.17},
   travesseiros:{links:[['Ver opções',LS+'kit-travesseiros']]},
   'cortina-quarto':{links:[['Cortina blackout','https://produto.mercadolivre.com.br/MLB-6937812500-cortinas-amazon-basics-100-blackout-132x213cm-bege-2-pain-_JM'],['Cabides',LS+'kit-cabides']],img:IMG+'685132-CBT113050655267_062026-O-cortinas-amazon-basics-100-blackout-132x213cm-bege-2-pain.webp',ref:321.40},
-  cabeceira:{links:[['Ver opções',LS+'mesa-de-cabeceira']]},
+  cabeceira:{links:[['Ver produto',ML+'mesa-de-cabeceira-nicho-e-gaveta-criado-mud-quarto-sala-pintura-uv-texturizada-cinamomo/p/MLB68296397?pdp_filters=item_id%3AMLB6639523334']],img:IMG+'770942-MLA109706950460_042026-O.webp',ref:78.90},
   'toalhas-banho':{links:[['Ver opções',LS+'jogo-de-toalha']]},
   organizador:{links:[['Ver opções',LS+'armario-banheiro']]},
   'kit-banheiro':{links:[['Acessórios',ML+'kit-3-acessorios-banheiro-completo-premium-com-dispenser/up/MLBU5410976595'],['Tapetes',ML+'conjunto-tapetes-para-banheiro-base-antiderrapante-9-pecas/up/MLBU4394003408']],img:IMG+'939783-MLB117426333468_102026-O-kit-3-acessorios-banheiro-completo-premium-com-dispenser.webp'},
   cesto:{links:[['Ver opções',LS+'kit-cesto-de-roupa-e-lixo-de-banheiro']]},
-  varal:{links:[['Ver opções',LS+'varal-de-chao']]},
-  mop:{links:[['Ver opções',LS+'mop-giratorio']]},
-  aspirador:{links:[['Ver opções',LS+'aspirador-vertical']]},
-  ferro:{links:[['Ver opções',LS+'ferro-de-vapor']]},
+  varal:{links:[['Ver produto',ML+'varal-de-chao-com-abas-dobravel-aco-reforcado-compacto-para-apartamento-lavanderia-ate-20kgs-maxi-easy-branco/p/MLB79371737?pdp_filters=item_id%3AMLB5311751413']],img:IMG+'893061-MLA116209943224_092026-O.webp',ref:74.12},
+  mop:{links:[['Ver produto',ML+'mop-giratorio-fit-balde-limpeza-geral-8l-multiuso-clean-techcor-cinza/p/MLB47366087?pdp_filters=item_id%3AMLB8059225194']],img:IMG+'950348-MLA99421513400_112025-O.webp',ref:78.98},
+  aspirador:{links:[['Ver produto','https://www.magazineluiza.com.br/aspirador-de-po-vertical-britania-filtro-ciclone-1500w-bas1500v/p/he88k8gg74/ep/apdv/?seller_id=britaniaoficial']],img:'https://a-static.mlcdn.com.br/470x352/aspirador-de-po-vertical-britania-filtro-ciclone-1500w-bas1500v/britaniaoficial/21971/4311481ece06ba86096530213df337ed.jpeg',ref:159.90},
+  ferro:{links:[['Ver produto',AZ+'B0FFDBR4J4']]},
   tabua:{links:[['Ver opções',LS+'tabua-de-passar']]}
 };
 // Eletroportáteis: a casa é 220V
