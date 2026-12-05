@@ -142,7 +142,7 @@ function render(){
   }
   $('vazio').hidden=!!document.querySelector('.sec:not([hidden])');
   $('totalNota').innerHTML=loaded?`${tot} de ${TOTAL} presentes<br>já escolhidos`:'Planta da casa<br>toque num cômodo';
-  $('titulo').textContent=cfg.titulo||'Chá de Casa Nova';document.title=cfg.titulo||'Chá de Casa Nova';
+  const tit=cfg.titulo&&cfg.titulo!=='Chá de Casa Nova'?cfg.titulo:'Minha casa nova';$('titulo').textContent=tit;document.title=tit;
   if(cfg.mensagem)$('mensagem').textContent=cfg.mensagem;
   renderAdmin();renderMeuPix();
 }
@@ -189,11 +189,11 @@ $('dlgValor').addEventListener('input',()=>{
 });
 function dlgPixRender(){
   const chave=String(cfg.pix_chave||'').trim();
-  if(!chave){$('dlgQr').textContent='A chave Pix ainda não foi cadastrada pelos anfitriões.';$('dlgPixCode').value='';$('dlgCopiar').disabled=true;$('dlgPixInfo').textContent='';dqr=null;return}
+  if(!chave){$('dlgQr').textContent='A chave Pix ainda não foi cadastrada.';$('dlgPixCode').value='';$('dlgCopiar').disabled=true;$('dlgPixInfo').textContent='';dqr=null;return}
   if(!dlgValor){$('dlgQr').textContent='Digite um valor a partir de '+brl(MIN_PIX)+'.';$('dlgPixCode').value='';$('dlgCopiar').disabled=true;dqr=null;return}
   const code=pixPayload(chave,cfg.pix_nome,cfg.pix_cidade,dlgValor);
   $('dlgPixCode').value=code;$('dlgCopiar').disabled=false;
-  $('dlgPixInfo').textContent=brl(dlgValor)+' para '+(cfg.pix_nome||'os anfitriões')+' · chave '+chave;
+  $('dlgPixInfo').textContent=brl(dlgValor)+' para '+(cfg.pix_nome||'o anfitrião')+' · chave '+chave;
   if(window.QRCode){if(!dqr){$('dlgQr').textContent='';dqr=new QRCode($('dlgQr'),{text:code,width:180,height:180,correctLevel:QRCode.CorrectLevel.M})}else{dqr.clear();dqr.makeCode(code)}}
   else $('dlgQr').textContent='Use o Pix copia e cola abaixo.';
 }
@@ -249,10 +249,10 @@ function pixRender(){
   const chave=String(cfg.pix_chave||'').trim();
   $('pixValor').textContent=valorPix?brl(valorPix):'A partir de '+brl(MIN_PIX);
   if(!valorPix){$('qrcode').textContent='Digite um valor a partir de '+brl(MIN_PIX)+'.';$('pixCode').value='';$('copiar').disabled=true;qr=null;return}
-  if(!chave){$('qrcode').textContent=loaded?'A chave Pix ainda não foi cadastrada pelos anfitriões.':'';$('pixCode').value='';$('pixPara').textContent='';$('pixChaveTxt').textContent='';$('copiar').disabled=true;qr=null;return}
+  if(!chave){$('qrcode').textContent=loaded?'A chave Pix ainda não foi cadastrada.':'';$('pixCode').value='';$('pixPara').textContent='';$('pixChaveTxt').textContent='';$('copiar').disabled=true;qr=null;return}
   const code=pixPayload(chave,cfg.pix_nome,cfg.pix_cidade,valorPix);
   $('pixCode').value=code;$('copiar').disabled=false;
-  $('pixPara').textContent='Para: '+(cfg.pix_nome||'anfitriões');$('pixChaveTxt').textContent='Chave: '+chave;
+  $('pixPara').textContent='Para: '+(cfg.pix_nome||'o anfitrião');$('pixChaveTxt').textContent='Chave: '+chave;
   if(window.QRCode){if(!qr){$('qrcode').textContent='';qr=new QRCode($('qrcode'),{text:code,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}else{qr.clear();qr.makeCode(code)}}
   else $('qrcode').textContent='Use o Pix copia e cola abaixo.';
 }
@@ -300,7 +300,7 @@ async function carregar(){
     }
     if(!owner){
       const s=await rpc('estado',{p_codigo:codigo});
-      if(!s.ok){store.del('codigo');bloquear('Este link de convite não é válido ou expirou. Peça um novo link aos anfitriões.');return}
+      if(!s.ok){store.del('codigo');bloquear('Este link de convite não é válido ou expirou. Peça um novo link a quem te convidou.');return}
       cfg=s.config||{};reservados=new Set(s.reservados||[]);
     }
     let mudou=false;for(const id of Object.keys(minhas))if(!reservados.has(id)){delete minhas[id];mudou=true}

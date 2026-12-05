@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Chá de Casa Nova</title>
+<title>Minha casa nova</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -79,9 +79,9 @@ body.locked .site-header nav{display:none}
 </style>
 <section class="wrap hero" id="inicio">
   <div class="hero-copy">
-    <span class="eyebrow">Chá de casa nova</span>
-    <h1 class="display"><span id="titulo">Chá de Casa Nova</span><em>Um novo começo.</em></h1>
-    <p id="mensagem">Estamos montando nosso cantinho e preparamos uma lista só com o essencial de cada cômodo. Escolha um presente e reserve para ninguém repetir — ou, se preferir, contribua por Pix.</p>
+    <span class="eyebrow">Lista de presentes</span>
+    <h1 class="display"><span id="titulo">Minha casa nova</span></h1>
+    <p id="mensagem">Separei o essencial de cada cômodo. Escolha um presente e reserve, ou contribua com um Pix.</p>
     <div class="hero-actions">
       <a class="primary" href="#lista">Ver lista de presentes <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       <a class="text-btn" href="#pix">Prefiro contribuir</a>
@@ -102,7 +102,7 @@ body.locked .hero{grid-template-columns:1fr;padding-bottom:40px}
 .bloq-card h2{font-size:clamp(30px,4vw,42px);line-height:1.1;margin-bottom:12px}.bloq-card p{margin:0;color:var(--mute)}
 .aviso{margin:0 auto 24px;padding:14px 18px;background:var(--ink);color:#fff;font-size:14px}.aviso:empty{display:none}
 </style>
-<section class="wrap bloq" id="bloqueio"><div class="bloq-card"><span class="eyebrow">Acesso por convite</span><h2 class="display">Este convite é privado</h2><p id="bloqTexto">Abra a página pelo link que você recebeu dos anfitriões. Sem ele, a lista não é exibida.</p></div></section>
+<section class="wrap bloq" id="bloqueio"><div class="bloq-card"><span class="eyebrow">Acesso por convite</span><h2 class="display">Este convite é privado</h2><p id="bloqTexto">Abra a página pelo link do convite que você recebeu.</p></div></section>
 <p class="wrap aviso" id="aviso" role="status">Carregando reservas…</p>
 
 <style>
@@ -161,7 +161,7 @@ body.locked .hero{grid-template-columns:1fr;padding-bottom:40px}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Lista essencial</span><h2 class="display">Lista para a casa</h2></div>
-      <p>Só o essencial de cada cômodo. Cada item pode ser reservado uma vez, assim ninguém repete presente. Toque num cômodo da planta para ir direto a ele.</p>
+      <p>Cada item pode ser reservado uma vez, assim ninguém repete presente. Toque num cômodo da planta para ir direto a ele.</p>
     </div>
     <div class="toolbar">
       <div class="chips" id="filtros" role="group" aria-label="Filtrar por cômodo"></div>
@@ -207,7 +207,7 @@ body.locked .hero{grid-template-columns:1fr;padding-bottom:40px}
     <div>
       <span class="eyebrow">Outra forma de carinho</span>
       <h2 class="display">Quer contribuir<br>de outro jeito?</h2>
-      <p class="pix-intro">Escolha um valor, aponte a câmera do app do banco para o QR Code ou use o Pix copia e cola. Depois, se quiser, registre a contribuição para sabermos que veio de você.</p>
+      <p class="pix-intro">Escolha um valor, aponte a câmera do app do banco para o QR Code ou use o Pix copia e cola. Depois, se quiser, registre a contribuição para eu saber que veio de você.</p>
       <div class="vals" id="vals" role="group" aria-label="Valores sugeridos"></div>
       <div class="field"><label for="valor">Outro valor (mínimo R$ 100,00)</label><input id="valor" inputmode="decimal" placeholder="Ex.: 250,00" aria-describedby="valorErro"><small id="valorErro" class="erro" role="alert"></small></div>
       <div class="field"><label for="nomePix">Seu nome</label><input id="nomePix" maxlength="80" autocomplete="name" placeholder="Como você quer aparecer"></div>
@@ -248,7 +248,7 @@ footer p{margin:0}footer p:last-child{margin-left:auto}
 <section class="admin" id="admin" hidden>
   <div class="wrap">
     <span class="eyebrow">Só para você</span>
-    <h2 class="display">Painel dos anfitriões</h2>
+    <h2 class="display">Seu painel</h2>
     <p class="lead">Só aparece no seu link de anfitrião. Os convidados veem apenas “Já escolhido”, sem o nome de quem reservou.</p>
     <div class="field" style="max-width:760px"><label for="linkConvite">Link para enviar aos convidados</label><div class="copy"><input id="linkConvite" readonly><button class="primary" id="copiarLink" type="button">Copiar link</button></div></div>
     <div class="cols">
@@ -270,7 +270,7 @@ footer p{margin:0}footer p:last-child{margin-left:auto}
     </div>
   </div>
 </section>
-<footer><span class="mark">CN</span><p>Chá de casa nova</p><p>Ao reservar ou registrar um Pix, seu nome fica visível apenas para os anfitriões.</p></footer>
+<footer><span class="mark">CN</span><p>Minha casa nova</p><p>Ao reservar ou registrar um Pix, seu nome fica visível só para mim.</p></footer>
 
 <style>
 dialog.dlg{border:0;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 24px 80px rgba(25,36,29,.24)}
@@ -308,7 +308,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
     <p class="sub" id="dlgTexto">Como você prefere presentear? Ao confirmar, o item some da lista para os outros convidados.</p>
     <div class="opts" role="radiogroup" aria-label="Forma de presentear">
       <button type="button" class="opt" role="radio" data-modo="online" aria-checked="true"><b>Comprar online</b><span>Você compra e envia o produto</span></button>
-      <button type="button" class="opt" role="radio" data-modo="pix" aria-checked="false"><b>Dar o valor em Pix</b><span>A gente compra com o seu Pix</span></button>
+      <button type="button" class="opt" role="radio" data-modo="pix" aria-checked="false"><b>Dar o valor em Pix</b><span>Eu compro com o seu Pix</span></button>
     </div>
     <div class="panel" id="modoOnline">
       <p class="ref" id="dlgRef"></p>
@@ -320,7 +320,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
       <div class="dqr"><div id="dlgQr"></div><div class="copy"><input id="dlgPixCode" readonly aria-label="Pix copia e cola"><button class="primary" type="button" id="dlgCopiar">Copiar</button></div><small id="dlgPixInfo"></small></div>
     </div>
     <div class="field"><label for="dlgNome">Seu nome</label><input id="dlgNome" maxlength="80" autocomplete="name" placeholder="Digite seu nome" required></div>
-    <div class="field"><label for="dlgRecado">Recado para os anfitriões (opcional)</label><textarea id="dlgRecado" rows="2" maxlength="300"></textarea></div>
+    <div class="field"><label for="dlgRecado">Recado (opcional)</label><textarea id="dlgRecado" rows="2" maxlength="300"></textarea></div>
     <button class="primary" value="ok" type="submit" id="dlgOk"><span id="dlgOkTxt">Reservar e comprar online</span> <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
     <button class="text-btn back" value="cancel" type="submit" formnovalidate>Voltar</button>
   </form>
@@ -328,7 +328,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="config.js?v=20261205e"></script>
-<script src="app.js?v=20261205e"></script>
+<script src="config.js?v=20261205f"></script>
+<script src="app.js?v=20261205f"></script>
 </body>
 </html>
