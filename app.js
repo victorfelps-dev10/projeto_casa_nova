@@ -8,7 +8,7 @@ const ROOMS=[
   ['potes','Conjunto de potes herméticos','12 potes em acrílico, empilháveis'],['frigideira','Kit de frigideiras','Tramontina, frigideira + tapioqueira'],
   ['talheres','Faqueiro','Tramontina Búzios, 24 peças'],
   ['facas','Facas e tábua de corte','6 facas inox + tábua'],
-  ['utensilios','Utensílios e panos de prato','Kit 12 peças em silicone + panos'],['cafeteira','Cafeteira elétrica','Britânia, 18 cafezinhos']]},
+  ['utensilios','Utensílios e panos de prato','Kit 12 peças em silicone + panos'],['cafeteira','Cafeteira elétrica','Britânia, 18 cafezinhos'],['sanduicheira','Sanduicheira','Elétrica']]},
  {id:'sala',nome:'Sala',itens:[
   ['tapete-sala','Tapete para sala',''],['ventilador','Ventilador de coluna','Britânia BVC31A, 30 cm, 220V'],['rack','Rack ou painel de TV',''],
   ['cortina-sala','Cortina',''],['luminaria','Luminária','']]},
@@ -26,6 +26,7 @@ const ROOMS=[
 const ML='https://www.mercadolivre.com.br/',LS='https://lista.mercadolivre.com.br/',IMG='https://http2.mlstatic.com/D_NQ_NP_';
 const AZ='https://www.amazon.com.br/dp/',AIMG='https://m.media-amazon.com/images/I/';
 const PROD={
+  sanduicheira:{links:[['Ver produto','https://shopee.com.br/product/1617519379/23194639347']]},
   panelas:{links:[['Ver produto',ML+'jogo-de-panelas-antiaderente-10-pecas-teflon-com-tampa-vidr-disegno-black-gold/p/MLB70444180?pdp_filters=item_id%3AMLB5235391563']],img:IMG+'862880-MLA112396653429_052026-O.webp',ref:137.65},
   airfryer:{links:[['Ver produto',AZ+'B0D98WR6YM']],img:AIMG+'51EASto3heL._AC_SL500_.jpg',ref:378.01},
   liquidificador:{links:[['Ver produto',AZ+'B07QK91PTZ']],img:AIMG+'71KFAoTV+hL._AC_SL500_.jpg',ref:90.86},
@@ -57,7 +58,7 @@ const PROD={
   tabua:{links:[['Ver opções',LS+'tabua-de-passar']],img:'https://http2.mlstatic.com/D_NQ_2X_882788-MLB119668978178_112026-OO.webp'}
 };
 // Eletroportáteis: a casa é 220V
-const V220=new Set(['airfryer','liquidificador','cafeteira','ventilador','aspirador','ferro']);
+const V220=new Set(['sanduicheira','airfryer','liquidificador','cafeteira','ventilador','aspirador','ferro']);
 const VALS=[100,150,200,300];
 const MIN_PIX=100; // valor mínimo do Pix, em reais
 const prod=id=>PROD[id]||{links:[['Ver opções',LS+encodeURIComponent(ITEM[id].nome.toLowerCase().replace(/\s+/g,'-'))]]};
