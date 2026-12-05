@@ -43,12 +43,17 @@ O site no GitHub Pages é público, então o acesso é protegido por **códigos 
 - Valores sugeridos: R$ 100, 150, 200 e 300 (array `VALS` em `app.js`).
 - Outro valor: mínimo de R$ 100 (`MIN_PIX`); abaixo disso o QR Code não é gerado.
 
-## Comprar online
+## Comprar online ou dar o valor em Pix
 
-Ao escolher um item (e depois, no card do item reservado), aparece a etiqueta **Comprar online** com um link de sugestão.
-Por padrão o link abre uma busca no Google Shopping com o nome do item (termos ajustados no objeto `BUSCA`).
-Para apontar para um produto específico, adicione a URL em `LINKS`, por exemplo `LINKS.panelas = 'https://...'`.
+Ao escolher um item, o convidado decide:
+
+- **Comprar online:** a janela mostra a foto, o preço de referência e os links de compra (os mesmos ficam no card depois da reserva).
+- **Dar o valor em Pix:** a janela gera o QR Code com o valor de referência do item (mínimo R$ 100, editável). Ao confirmar, o item é reservado e a contribuição aparece no painel.
+
+No painel dos anfitriões, o recado de cada reserva começa com `[Compra online]` ou `[Pix R$ ...]`.
+
+Links, fotos e preços de referência ficam no objeto `PROD` em `app.js` (consultados em 05/12/2026; os preços podem mudar).
 
 ## Personalizar a lista
 
-Edite o array `ROOMS` em `app.js`. Cada item é `['id-unico', 'Nome', 'detalhe opcional']`; o id usa só letras minúsculas, números e hífen.
+Edite o array `ROOMS` (itens) e o objeto `PROD` (links, foto e preço) em `app.js`. Cada item é `['id-unico', 'Nome', 'detalhe opcional']`; o id usa só letras minúsculas, números e hífen.
