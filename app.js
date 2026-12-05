@@ -3,12 +3,12 @@
 // [id, nome, detalhe]. O id identifica a reserva no banco: não troque o id de um item já reservado.
 const ROOMS=[
  {id:'cozinha',nome:'Cozinha',itens:[
-  ['panelas','Jogo de panelas','11 peças, antiaderente'],['airfryer','Air fryer','Digital, 3,2 L'],
-  ['liquidificador','Liquidificador','Copo de vidro'],['pratos','Jogo de jantar','12 peças, cerâmica'],
+  ['panelas','Jogo de panelas','11 peças, antiaderente'],['airfryer','Air fryer','Philips Walita 6,2 L'],
+  ['liquidificador','Liquidificador','Mondial Turbo Power 550 W'],['pratos','Jogo de jantar','12 peças, cerâmica'],
   ['potes','Conjunto de potes herméticos','8 potes, 3 tamanhos'],['frigideira','Kit de frigideiras','Inox, 28 e 30 cm'],
   ['talheres','Faqueiro','24 peças, inox'],['copos','Copos e xícaras','Jogo de copos + xícaras com pires'],
   ['facas','Facas e tábua de corte','6 facas inox + tábua'],['assadeiras','Assadeiras de vidro','Kit com 3'],
-  ['utensilios','Utensílios e panos de prato','Kit em madeira + panos'],['cafeteira','Cafeteira e garrafa térmica','']]},
+  ['utensilios','Utensílios e panos de prato','Kit 12 peças em silicone + panos'],['cafeteira','Cafeteira elétrica','Britânia, 18 cafezinhos']]},
  {id:'sala',nome:'Sala',itens:[
   ['tapete-sala','Tapete para sala',''],['ventilador','Ventilador de coluna',''],['rack','Rack ou painel de TV',''],
   ['cortina-sala','Cortina',''],['luminaria','Luminária','']]},
@@ -20,14 +20,15 @@ const ROOMS=[
   ['kit-banheiro','Acessórios e tapete','Kit de acessórios + tapetes antiderrapantes'],['cesto','Cesto de roupa suja e lixeira','']]},
  {id:'lavanderia',nome:'Lavanderia',itens:[
   ['varal','Varal de chão',''],['mop','Mop giratório',''],['aspirador','Aspirador vertical',''],
-  ['ferramentas','Kit de ferramentas',''],['ferro','Ferro de passar a vapor',''],['tabua','Tábua de passar','']]}
+  ['ferro','Ferro de passar a vapor',''],['tabua','Tábua de passar','']]}
 ];
-// Onde comprar: links (rótulo, url), foto do produto e preço de referência (consultados em 05/12/2026; podem mudar).
+// Onde comprar: links (rótulo, url), foto do produto e preço de referência (consultados em 05/12/2026; podem mudar). Links da Amazon sem parâmetros de rastreamento.
 const ML='https://www.mercadolivre.com.br/',LS='https://lista.mercadolivre.com.br/',IMG='https://http2.mlstatic.com/D_NQ_NP_';
+const AZ='https://www.amazon.com.br/dp/',AIMG='https://m.media-amazon.com/images/I/';
 const PROD={
   panelas:{links:[['Ver produto',ML+'jogo-de-panelas-amazon-basics-11-pecas-antiaderente/p/MLB2100533548']],img:IMG+'858855-CBT115140383749_072026-O.webp',ref:502.29},
-  airfryer:{links:[['Ver produto',ML+'air-fryer-amazon-basics-32l-1400w-led-digital-black/p/MLB2059243771']],img:IMG+'771504-CBT116785363788_092026-O.webp',ref:886.14},
-  liquidificador:{links:[['Ver opções',LS+'liquidificador']]},
+  airfryer:{links:[['Ver produto',AZ+'B0D98WR6YM']],img:AIMG+'51EASto3heL._AC_SL500_.jpg',ref:378.01},
+  liquidificador:{links:[['Ver produto',AZ+'B07QK91PTZ']],img:AIMG+'71KFAoTV+hL._AC_SL500_.jpg',ref:90.86},
   pratos:{links:[['Ver produto',ML+'conjunto-de-loucas-amazon-basics-gres-vitrificado-12-pecas/p/MLB2094571724']],img:IMG+'809856-CBT116797414184_092026-O.webp',ref:691.90},
   potes:{links:[['Ver produto',ML+'kit-com-8-potes-hermeticos-3-tamanhos-450ml-1000ml-1500ml/up/MLBU3658599076']],img:IMG+'832791-MLB99889922962_122025-O-kit-com-8-potes-hermeticos-3-tamanhos-450ml-1000ml-1500ml.webp',ref:125},
   frigideira:{links:[['Ver produto',ML+'kit-2-frigideiras-gp-inox-supreme-corpo-triplo-28-e-30cm-gp/up/MLBU5682523933']],img:IMG+'776582-MLB120373040293_102026-O-kit-2-frigideiras-gp-inox-supreme-corpo-triplo-28-e-30cm-gp.webp',ref:453.04},
@@ -35,8 +36,8 @@ const PROD={
   copos:{links:[['Copos',ML+'conjunto-copo-amazon-nadir-multiuso-190ml-transparente-48un/p/MLB26029916'],['Xícaras',LS+'jogo-xicaras-com-pires']],img:IMG+'752854-MLA93595927628_102025-O.webp'},
   facas:{links:[['Ver produto',ML+'kit-com-tabua-de-corte-polietileno-e-6-facas-de-aco-inox/up/MLBU3455256976']],img:IMG+'714178-MLB93287920070_092025-O-kit-com-tabua-de-corte-polietileno-e-6-facas-de-aco-inox.webp'},
   assadeiras:{links:[['Ver opções',LS+'kit-assadeiras-de-vidro-3-pecas']]},
-  utensilios:{links:[['Utensílios',ML+'conjunto-utensilios-cozinha-madeira-7-pecas/up/MLBU5295804515'],['Panos de prato',ML+'jogo-4-panos-de-prato-floral-para-louca/p/MLB2072913759']],img:IMG+'772889-MLB116839511148_092026-O-conjunto-utensilios-cozinha-madeira-7-pecas.webp'},
-  cafeteira:{links:[['Ver opções',LS+'cafeteira-eletrica-garrafa-termica']]},
+  utensilios:{links:[['Utensílios',AZ+'B0GZ8DHV31'],['Panos de prato',ML+'jogo-4-panos-de-prato-floral-para-louca/p/MLB2072913759']],img:AIMG+'51Zycpf4ejL._AC_SL500_.jpg',ref:76.13},
+  cafeteira:{links:[['Ver produto',AZ+'B0CWLN6BQF']],img:AIMG+'515I8adwatL._AC_SL500_.jpg',ref:98.99},
   'tapete-sala':{links:[['Ver opções',LS+'tapete-para-sala']]},
   ventilador:{links:[['Ver opções',LS+'ventilador-de-coluna']]},
   rack:{links:[['Ver opções',LS+'rack-com-painel']]},
@@ -54,7 +55,6 @@ const PROD={
   varal:{links:[['Ver opções',LS+'varal-de-chao']]},
   mop:{links:[['Ver opções',LS+'mop-giratorio']]},
   aspirador:{links:[['Ver opções',LS+'aspirador-vertical']]},
-  ferramentas:{links:[['Ver opções',LS+'kit-ferramentas']]},
   ferro:{links:[['Ver opções',LS+'ferro-de-vapor']]},
   tabua:{links:[['Ver opções',LS+'tabua-de-passar']]}
 };
