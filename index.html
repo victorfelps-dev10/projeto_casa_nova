@@ -241,6 +241,7 @@ body.locked .hero{grid-template-columns:1fr;padding-bottom:40px}
 .admin td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .admin td.num{text-align:right;white-space:nowrap}
 .admin .copy input{border-color:var(--line)}
+.resumo{margin-top:8px}.resumo .hint{font-size:12px;color:var(--mute)}.resumo-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:6px}
 footer{min-height:120px;display:flex;align-items:center;gap:20px;background:var(--night);color:#bbc6bd;font-size:12px;padding:28px max(32px,calc((100vw - 1240px)/2))}
 footer p{margin:0}footer p:last-child{margin-left:auto}
 @media(max-width:600px){footer{flex-direction:column;align-items:flex-start;gap:8px;padding:30px 18px}footer p:last-child{margin-left:0}}
@@ -252,6 +253,11 @@ footer p{margin:0}footer p:last-child{margin-left:auto}
     <h2 class="display">Seu painel</h2>
     <p class="lead">Só aparece no seu link de anfitrião. Os convidados veem apenas “Já escolhido”, sem o nome de quem reservou.</p>
     <div class="field" style="max-width:760px"><label for="linkConvite">Link para enviar aos convidados</label><div class="copy"><input id="linkConvite" readonly><button class="primary" id="copiarLink" type="button">Copiar link</button></div></div>
+    <div class="field resumo" style="max-width:760px"><label for="resumoGrupo">Resumo para o grupo do WhatsApp</label>
+      <textarea id="resumoGrupo" rows="7"></textarea>
+      <small class="hint">O texto se atualiza com as reservas. Pode editar antes de enviar. Não inclui o nome de quem reservou.</small>
+      <div class="resumo-acoes"><button class="primary" id="copiarResumo" type="button">Copiar resumo</button><a class="link" id="whatsResumo" href="#" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
+    </div>
     <div class="cols">
       <form id="cfgForm">
         <h3>Página e Pix</h3>
@@ -329,7 +335,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="config.js?v=20261209c"></script>
-<script src="app.js?v=20261209c"></script>
+<script src="config.js?v=20261209d"></script>
+<script src="app.js?v=20261209d"></script>
 </body>
 </html>

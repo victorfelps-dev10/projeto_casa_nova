@@ -263,6 +263,24 @@ function pixRender(){
 async function copiar(input,msg){const v=input.value;if(!v)return;try{await navigator.clipboard.writeText(v);toast(msg)}catch(e){input.select();toast('Selecionado — use Ctrl+C para copiar.')}}
 $('copiar').addEventListener('click',()=>copiar($('pixCode'),'Código Pix copiado.'));
 $('copiarLink').addEventListener('click',()=>copiar($('linkConvite'),'Link do convite copiado.'));
+let resumoEditado=false;
+$('resumoGrupo').addEventListener('input',()=>{resumoEditado=true;atualizaWhats()});
+function atualizaWhats(){$('whatsResumo').href='https://wa.me/?text='+encodeURIComponent($('resumoGrupo').value)}
+function montaResumo(){
+  const total=Object.keys(ITEM).length,ids=Object.keys(adminRes).filter(id=>ITEM[id]);
+  const recentes=ids.map(id=>adminRes[id]).sort((a,b)=>a.criado_em<b.criado_em?1:-1).slice(0,3).map(r=>ITEM[r.item_id].nome);
+  const livres=Object.keys(ITEM).filter(id=>!reservados.has(id)),faltam=livres.length;
+  const sugestoes=livres.filter((_,i)=>i%Math.max(1,Math.floor(livres.length/3))===0).slice(0,3).map(id=>ITEM[id].nome.toLowerCase());
+  const link=codigoConvidado?location.origin+location.pathname+'#c='+codigoConvidado:'';
+  const l=['🏠 Novidades da lista da casa nova!',''];
+  l.push(ids.length?`🎁 Já foram escolhidos ${ids.length} de ${total} presentes.`:`🎁 A lista tem ${total} presentes esperando por você.`);
+  if(recentes.length)l.push('Últimos escolhidos: '+recentes.join(', ')+'.');
+  if(faltam)l.push(`Ainda faltam ${faltam} presente${faltam>1?"s":""}${sugestoes.length?', como '+sugestoes.join(', '):''}.`);
+  else l.push('Todos os itens já foram escolhidos. Obrigado demais!');
+  if(link&&faltam)l.push('','Escolhe o seu aqui: '+link);
+  return l.join('\n');
+}
+$('copiarResumo').addEventListener('click',()=>copiar($('resumoGrupo'),'Resumo copiado. Agora é só colar no grupo.'));
 $('nomePix').value=store.get('nome','');
 $('registrarPix').addEventListener('click',async()=>{
   const nome=$('nomePix').value.trim();
@@ -281,6 +299,7 @@ function renderMeuPix(){const p=store.get('meuPix',[]);const tot=p.reduce((a,x)=
 function renderAdmin(){
   $('admin').hidden=!owner;if(!owner)return;
   $('linkConvite').value=codigoConvidado?location.origin+location.pathname+'#c='+codigoConvidado:'';
+  if(!resumoEditado){$('resumoGrupo').value=montaResumo();atualizaWhats()}
   const rows=Object.values(adminRes).sort((a,b)=>a.criado_em<b.criado_em?-1:1).map(r=>`<tr><td>${esc(ITEM[r.item_id]?ITEM[r.item_id].nome:r.item_id)}${r.recado?`<br><small style="color:var(--mute)">“${esc(r.recado)}”</small>`:''}</td><td>${esc(r.convidado)}</td><td><button class="link muted" data-acao="liberar" data-id="${esc(r.item_id)}">Liberar</button></td></tr>`);
   $('tReservas').innerHTML=rows.join('')||'<tr><td colspan="3" style="color:var(--mute)">Nenhuma reserva ainda.</td></tr>';
   const tot=adminPix.reduce((a,p)=>a+(+p.valor||0),0);
