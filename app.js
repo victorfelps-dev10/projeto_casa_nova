@@ -3,7 +3,7 @@
 // [id, nome, detalhe]. O id identifica a reserva no banco: não troque o id de um item já reservado.
 const ROOMS=[
  {id:'cozinha',nome:'Cozinha',itens:[
-  ['panelas','Jogo de panelas','10 peças, antiaderente, tampa de vidro'],['airfryer','Air fryer','Philips Walita 6,2 L'],
+  ['panelas','Jogo de panelas',''],['airfryer','Air fryer','Philips Walita 6,2 L'],
   ['liquidificador','Liquidificador','Mondial Turbo Power 550 W'],['pratos','Jogo de jantar','20 peças em cerâmica, jantar e chá'],
   ['potes','Conjunto de potes herméticos','12 potes em acrílico, empilháveis'],['frigideira','Kit de frigideiras','Tramontina, frigideira + tapioqueira'],
   ['talheres','Faqueiro','Tramontina Búzios, 24 peças'],
@@ -14,10 +14,10 @@ const ROOMS=[
   ['cortina-sala','Cortina',''],['luminaria','Luminária','']]},
  {id:'quarto',nome:'Quarto',itens:[
   ['lencol','Jogo de cama','Casal'],['edredom','Edredom casal',''],['travesseiros','Kit de travesseiros',''],
-  ['cortina-quarto','Cortina blackout e cabides',''],['cabeceira','Mesa de cabeceira','Com nicho e gaveta']]},
+  ['cortina-quarto','Cortina blackout e cabides',''],['cabeceira','Mesa de cabeceira','Com nicho e gaveta'],['espelho-quarto','Espelho de corpo inteiro','Orgânico, 150 x 50 cm']]},
  {id:'banheiro',nome:'Banheiro',itens:[
   ['toalhas-banho','Jogo de toalhas',''],['organizador','Armário de banheiro',''],
-  ['kit-banheiro','Acessórios e tapete','Kit de acessórios + tapetes antiderrapantes'],['cesto','Cesto de roupa suja e lixeira','']]},
+  ['kit-banheiro','Acessórios e tapete','Kit de acessórios + tapetes antiderrapantes'],['cesto','Cesto de roupa suja e lixeira',''],['espelho-banheiro','Espelho redondo','Adnet com alça de couro; escolha o tamanho']]},
  {id:'lavanderia',nome:'Lavanderia',itens:[
   ['varal','Varal de chão','Com abas, aço, até 20 kg'],['mop','Mop giratório','Balde de 8 L'],['aspirador','Aspirador vertical','Britânia 1500 W, filtro ciclone'],
   ['ferro','Ferro de passar a vapor','Black+Decker FX1050, 1200 W, 220V'],['tabua','Tábua de passar','']]}
@@ -26,8 +26,10 @@ const ROOMS=[
 const ML='https://www.mercadolivre.com.br/',LS='https://lista.mercadolivre.com.br/',IMG='https://http2.mlstatic.com/D_NQ_NP_';
 const AZ='https://www.amazon.com.br/dp/',AIMG='https://m.media-amazon.com/images/I/';
 const PROD={
+  'espelho-quarto':{links:[['Ver produto','https://produto.mercadolivre.com.br/MLB-5396727518-espelho-orgnico-decorativo-retangular-150x50-corpo-inteiro-_JM']],img:IMG+'923806-MLB114212133371_072026-O-espelho-orgnico-decorativo-retangular-150x50-corpo-inteiro.webp',ref:229.90},
+  'espelho-banheiro':{links:[['Ver produto','https://www.magazineluiza.com.br/espelho-redondo-decorativo-adnet-grande-de-parede-couro-60cm-50cm-40cm-30cm-20cm-sala-quarto-banheiro-hall-penteadeira-eddias/p/kedk26c0e3/de/elde/?seller_id=eddiashome1']],img:'https://a-static.mlcdn.com.br/470x352/espelho-redondo-decorativo-adnet-grande-de-parede-couro-60cm-50cm-40cm-30cm-20cm-sala-quarto-banheiro-hall-penteadeira-eddias/eddiashome1/ed000124/b36bf5a6c47f6e650ef54d6057a51d0f.jpeg',ref:69.83},
   sanduicheira:{links:[['Ver produto','https://shopee.com.br/product/1617519379/23194639347']],img:'img/sanduicheira.jpg'},
-  panelas:{links:[['Ver produto',ML+'jogo-de-panelas-antiaderente-10-pecas-teflon-com-tampa-vidr-disegno-black-gold/p/MLB70444180?pdp_filters=item_id%3AMLB5235391563']],img:IMG+'862880-MLA112396653429_052026-O.webp',ref:137.65},
+  panelas:{links:[['Ver produto',AZ+'B0HD9HQT2N']]},
   airfryer:{links:[['Ver produto',AZ+'B0D98WR6YM']],img:AIMG+'51EASto3heL._AC_SL500_.jpg',ref:378.01},
   liquidificador:{links:[['Ver produto',AZ+'B07QK91PTZ']],img:AIMG+'71KFAoTV+hL._AC_SL500_.jpg',ref:90.86},
   pratos:{links:[['Ver produto','https://www.magazineluiza.com.br/aparelho-de-jantar-e-cha-20-pecas-biona-de-ceramica-redondo-bege-e-preto-donna/p/237797700/ud/apja/']],img:'https://a-static.mlcdn.com.br/470x352/aparelho-de-jantar-e-cha-20-pecas-biona-de-ceramica-redondo-bege-e-preto-donna/magazineluiza/237797700/c7dad91766ef458685f9e152b00c1ec4.jpg',ref:185.90},
