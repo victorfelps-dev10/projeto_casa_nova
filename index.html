@@ -241,7 +241,6 @@ body.locked .hero{grid-template-columns:1fr;padding-bottom:40px}
 .admin td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .admin td.num{text-align:right;white-space:nowrap}
 .admin .copy input{border-color:var(--line)}
-.resumo{margin-top:8px}.resumo .hint{font-size:12px;color:var(--mute)}.resumo-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:6px}
 footer{min-height:120px;display:flex;align-items:center;gap:20px;background:var(--night);color:#bbc6bd;font-size:12px;padding:28px max(32px,calc((100vw - 1240px)/2))}
 footer p{margin:0}footer p:last-child{margin-left:auto}
 @media(max-width:600px){footer{flex-direction:column;align-items:flex-start;gap:8px;padding:30px 18px}footer p:last-child{margin-left:0}}
@@ -253,11 +252,6 @@ footer p{margin:0}footer p:last-child{margin-left:auto}
     <h2 class="display">Seu painel</h2>
     <p class="lead">Só aparece no seu link de anfitrião. Os convidados veem apenas “Já escolhido”, sem o nome de quem reservou.</p>
     <div class="field" style="max-width:760px"><label for="linkConvite">Link para enviar aos convidados</label><div class="copy"><input id="linkConvite" readonly><button class="primary" id="copiarLink" type="button">Copiar link</button></div></div>
-    <div class="field resumo" style="max-width:760px"><label for="resumoGrupo">Resumo para o grupo do WhatsApp</label>
-      <textarea id="resumoGrupo" rows="7"></textarea>
-      <small class="hint">O texto se atualiza com as reservas. Pode editar antes de enviar. Não inclui o nome de quem reservou.</small>
-      <div class="resumo-acoes"><button class="primary" id="copiarResumo" type="button">Copiar resumo</button><a class="link" id="whatsResumo" href="#" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
-    </div>
     <div class="cols">
       <form id="cfgForm">
         <h3>Página e Pix</h3>
@@ -300,6 +294,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
 #dlgQr{width:180px;min-height:60px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute)}#dlgQr img,#dlgQr canvas{width:180px!important;height:180px!important}
 .dqr small{font-size:12px;color:var(--mute);text-align:center}
 .dlg .erro{color:#c2361b}
+#dlgAviso .primary{width:100%;margin-top:6px;text-decoration:none}.act .aviso-grupo{color:#128c4a;border-color:#128c4a}
 .volt{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:12px;font-weight:600;color:var(--ink)}.dlg .volt{margin:0 0 10px}.volt[hidden]{display:none}
 .dlg .copy .primary{width:auto;margin:0;flex:none}.dlg .copy{width:100%}
 .dlg .back{display:block;margin:14px auto 0}
@@ -332,10 +327,21 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
     <button class="text-btn back" value="cancel" type="submit" formnovalidate>Voltar</button>
   </form>
 </dialog>
+<dialog class="dlg" id="dlgAviso">
+  <form method="dialog">
+    <button class="x" value="cancel" type="submit" aria-label="Fechar">×</button>
+    <span class="eyebrow">Presente reservado</span>
+    <h2 class="display" id="avisoTitulo">Obrigado!</h2>
+    <p class="sub">Que tal contar para o grupo e animar a galera? A mensagem já vai pronta: é só escolher o grupo no WhatsApp e enviar.</p>
+    <div class="field"><label for="avisoTexto">Mensagem</label><textarea id="avisoTexto" rows="6"></textarea></div>
+    <a class="primary" id="avisoWhats" href="#" target="_blank" rel="noopener noreferrer">Avisar no grupo pelo WhatsApp <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <button class="text-btn back" value="cancel" type="submit">Agora não</button>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="config.js?v=20261209d"></script>
-<script src="app.js?v=20261209d"></script>
+<script src="config.js?v=20261209e"></script>
+<script src="app.js?v=20261209e"></script>
 </body>
 </html>

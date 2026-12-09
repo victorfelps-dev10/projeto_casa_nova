@@ -131,7 +131,7 @@ function render(){
       const st=el.querySelector('.st');st.className='st '+(mine?'s-meu':t?'s-ocupado':'s-livre');
       st.innerHTML=(mine?ST.meu:t?ST.ocupado:ST.livre)+'<span>'+(mine?'Seu presente':t?'Ocupado':'Disponível')+'</span>';
       who.textContent=t&&!mine&&owner&&adminRes[id]?'Escolhido por '+adminRes[id].convidado:'';
-      act.innerHTML=mine?`<span class="buy"><span class="tag">Comprar online</span>${linksHTML(id)}</span><button class="link muted" data-acao="cancelar" data-id="${id}">Desistir</button>`:
+      act.innerHTML=mine?`<span class="buy"><span class="tag">Comprar online</span>${linksHTML(id)}</span><button class="link aviso-grupo" data-acao="avisar" data-id="${id}">Avisar no grupo</button><button class="link muted" data-acao="cancelar" data-id="${id}">Desistir</button>`:
         t?(owner?`<button class="link muted" data-acao="liberar" data-id="${id}">Liberar item</button>`:''):
         `<button class="link" data-acao="reservar" data-id="${id}" ${loaded?'':'disabled'}>Quero presentear ${ARROW}</button>`;
       const txt=(ITEM[id].nome+' '+ITEM[id].dica).toLowerCase();
@@ -155,6 +155,7 @@ function render(){
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-acao]');if(!b)return;const id=b.dataset.id,it=ITEM[id];
   if(b.dataset.acao==='reservar')abrirReserva(id);
+  if(b.dataset.acao==='avisar')abrirAviso(id);
   if(b.dataset.acao==='cancelar'){
     b.disabled=true;
     try{const r=await rpc('desistir',{p_codigo:codigo,p_item:id,p_token:minhas[id]});delete minhas[id];store.set('minhas',minhas);toast(r.ok?'Reserva desfeita.':'Esta reserva já não estava mais ativa.');await carregar()}
@@ -165,6 +166,24 @@ document.addEventListener('click',async e=>{
     try{await rpc('admin_liberar',{p_admin:adminCode,p_item:id});toast('Item liberado.');await carregar()}catch(err){b.disabled=false;toast('Não foi possível liberar agora.')}
   }
 });
+/* ---------- Aviso no grupo do WhatsApp (enviado pelo próprio convidado) ---------- */
+function linkConvidado(){const c=owner?codigoConvidado:codigo;return c?location.origin+location.pathname+'#c='+c:''}
+function msgGrupo(id){
+  const faltam=Object.keys(ITEM).filter(x=>!reservados.has(x)&&x!==id).length,link=linkConvidado();
+  const l=['🎁 Acabei de escolher meu presente para a casa nova: *'+ITEM[id].nome+'*!'];
+  if(faltam)l.push('','Ainda faltam '+faltam+' presente'+(faltam>1?'s':'')+' na lista. Bora escolher o seu?'+(link?'\n'+link:''));
+  else l.push('','Com esse, a lista está completa! 🏠');
+  return l.join('\n');
+}
+const waLink=t=>'https://wa.me/?text='+encodeURIComponent(t);
+function abrirAviso(id){
+  $('avisoTitulo').textContent='Obrigado! '+ITEM[id].nome+' é seu.';
+  $('avisoTexto').value=msgGrupo(id);$('avisoWhats').href=waLink($('avisoTexto').value);
+  $('dlgAviso').showModal();
+}
+$('avisoTexto').addEventListener('input',()=>{$('avisoWhats').href=waLink($('avisoTexto').value)});
+$('avisoWhats').addEventListener('click',()=>setTimeout(()=>$('dlgAviso').close(),300));
+
 /* ---------- Janela de reserva: comprar online ou dar o valor em Pix ---------- */
 let modo='online',dlgValor=MIN_PIX,dqr=null;
 function abrirReserva(id){
@@ -206,6 +225,7 @@ $('dlgForm').addEventListener('submit',e=>{
   if(!e.submitter||e.submitter.value!=='ok')return;
   if(modo==='pix'&&(!dlgValor||!String(cfg.pix_chave||'').trim())){e.preventDefault();$('dlgValorErro').textContent=dlgValor?'Pix indisponível no momento: escolha comprar online.':'O valor mínimo é '+brl(MIN_PIX)+'.'}
 });
+let avisarDepois=null;
 $('dlg').addEventListener('close',async()=>{
   if($('dlg').returnValue!=='ok'||!pendingId)return;const id=pendingId;pendingId=null;
   const nome=$('dlgNome').value.trim(),texto=$('dlgRecado').value.trim();
@@ -220,12 +240,13 @@ $('dlg').addEventListener('close',async()=>{
       if(viaPix){
         try{await rpc('registrar_pix',{p_codigo:codigo,p_nome:nome,p_valor:valor,p_recado:('Presente: '+ITEM[id].nome+(texto?' · '+texto:'')).slice(0,300)});
           const m=store.get('meuPix',[]);m.push({valor,at:Date.now()});store.set('meuPix',m)}catch(e){}
-        toast('Reservado! Obrigado pelo Pix e pelo carinho.');
-      }else toast('Reservado! Os links de compra ficam no card do item.');
+      }
+      avisarDepois=id;
     }
     else toast(r.erro==='ja_reservado'?'Alguém acabou de escolher este item. Escolha outro.':'Não foi possível reservar.');
   }catch(err){toast('Não deu para reservar agora. Tente de novo.')}
   await carregar();
+  if(avisarDepois){const id=avisarDepois;avisarDepois=null;abrirAviso(id)}
 });
 
 /* ======================= Pix ======================= */
@@ -263,24 +284,6 @@ function pixRender(){
 async function copiar(input,msg){const v=input.value;if(!v)return;try{await navigator.clipboard.writeText(v);toast(msg)}catch(e){input.select();toast('Selecionado — use Ctrl+C para copiar.')}}
 $('copiar').addEventListener('click',()=>copiar($('pixCode'),'Código Pix copiado.'));
 $('copiarLink').addEventListener('click',()=>copiar($('linkConvite'),'Link do convite copiado.'));
-let resumoEditado=false;
-$('resumoGrupo').addEventListener('input',()=>{resumoEditado=true;atualizaWhats()});
-function atualizaWhats(){$('whatsResumo').href='https://wa.me/?text='+encodeURIComponent($('resumoGrupo').value)}
-function montaResumo(){
-  const total=Object.keys(ITEM).length,ids=Object.keys(adminRes).filter(id=>ITEM[id]);
-  const recentes=ids.map(id=>adminRes[id]).sort((a,b)=>a.criado_em<b.criado_em?1:-1).slice(0,3).map(r=>ITEM[r.item_id].nome);
-  const livres=Object.keys(ITEM).filter(id=>!reservados.has(id)),faltam=livres.length;
-  const sugestoes=livres.filter((_,i)=>i%Math.max(1,Math.floor(livres.length/3))===0).slice(0,3).map(id=>ITEM[id].nome.toLowerCase());
-  const link=codigoConvidado?location.origin+location.pathname+'#c='+codigoConvidado:'';
-  const l=['🏠 Novidades da lista da casa nova!',''];
-  l.push(ids.length?`🎁 Já foram escolhidos ${ids.length} de ${total} presentes.`:`🎁 A lista tem ${total} presentes esperando por você.`);
-  if(recentes.length)l.push('Últimos escolhidos: '+recentes.join(', ')+'.');
-  if(faltam)l.push(`Ainda faltam ${faltam} presente${faltam>1?"s":""}${sugestoes.length?', como '+sugestoes.join(', '):''}.`);
-  else l.push('Todos os itens já foram escolhidos. Obrigado demais!');
-  if(link&&faltam)l.push('','Escolhe o seu aqui: '+link);
-  return l.join('\n');
-}
-$('copiarResumo').addEventListener('click',()=>copiar($('resumoGrupo'),'Resumo copiado. Agora é só colar no grupo.'));
 $('nomePix').value=store.get('nome','');
 $('registrarPix').addEventListener('click',async()=>{
   const nome=$('nomePix').value.trim();
@@ -299,7 +302,6 @@ function renderMeuPix(){const p=store.get('meuPix',[]);const tot=p.reduce((a,x)=
 function renderAdmin(){
   $('admin').hidden=!owner;if(!owner)return;
   $('linkConvite').value=codigoConvidado?location.origin+location.pathname+'#c='+codigoConvidado:'';
-  if(!resumoEditado){$('resumoGrupo').value=montaResumo();atualizaWhats()}
   const rows=Object.values(adminRes).sort((a,b)=>a.criado_em<b.criado_em?-1:1).map(r=>`<tr><td>${esc(ITEM[r.item_id]?ITEM[r.item_id].nome:r.item_id)}${r.recado?`<br><small style="color:var(--mute)">“${esc(r.recado)}”</small>`:''}</td><td>${esc(r.convidado)}</td><td><button class="link muted" data-acao="liberar" data-id="${esc(r.item_id)}">Liberar</button></td></tr>`);
   $('tReservas').innerHTML=rows.join('')||'<tr><td colspan="3" style="color:var(--mute)">Nenhuma reserva ainda.</td></tr>';
   const tot=adminPix.reduce((a,p)=>a+(+p.valor||0),0);
