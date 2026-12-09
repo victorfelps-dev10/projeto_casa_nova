@@ -3,7 +3,7 @@
 // [id, nome, detalhe]. O id identifica a reserva no banco: não troque o id de um item já reservado.
 const ROOMS=[
  {id:'cozinha',nome:'Cozinha',itens:[
-  ['panelas','Jogo de panelas',''],['airfryer','Air fryer','Philips Walita 6,2 L'],
+  ['panelas','Jogo de panelas','Antiaderente, tampas de vidro + utensílios'],['airfryer','Air fryer','Philips Walita 6,2 L'],
   ['liquidificador','Liquidificador','Mondial Turbo Power 550 W'],['pratos','Jogo de jantar','20 peças em cerâmica, jantar e chá'],
   ['potes','Conjunto de potes herméticos','12 potes em acrílico, empilháveis'],['frigideira','Kit de frigideiras','Tramontina, frigideira + tapioqueira'],
   ['talheres','Faqueiro','Tramontina Búzios, 24 peças'],
@@ -29,7 +29,7 @@ const PROD={
   'espelho-quarto':{links:[['Ver produto','https://produto.mercadolivre.com.br/MLB-5396727518-espelho-orgnico-decorativo-retangular-150x50-corpo-inteiro-_JM']],img:IMG+'923806-MLB114212133371_072026-O-espelho-orgnico-decorativo-retangular-150x50-corpo-inteiro.webp',ref:229.90},
   'espelho-banheiro':{links:[['Ver produto','https://www.magazineluiza.com.br/espelho-redondo-decorativo-adnet-grande-de-parede-couro-60cm-50cm-40cm-30cm-20cm-sala-quarto-banheiro-hall-penteadeira-eddias/p/kedk26c0e3/de/elde/?seller_id=eddiashome1']],img:'https://a-static.mlcdn.com.br/470x352/espelho-redondo-decorativo-adnet-grande-de-parede-couro-60cm-50cm-40cm-30cm-20cm-sala-quarto-banheiro-hall-penteadeira-eddias/eddiashome1/ed000124/b36bf5a6c47f6e650ef54d6057a51d0f.jpeg',ref:69.83},
   sanduicheira:{links:[['Ver produto','https://shopee.com.br/product/1617519379/23194639347']],img:'img/sanduicheira.jpg'},
-  panelas:{links:[['Ver produto',AZ+'B0HD9HQT2N']]},
+  panelas:{links:[['Ver produto',AZ+'B0HD9HQT2N']],img:'img/panelas.jpg'},
   airfryer:{links:[['Ver produto',AZ+'B0D98WR6YM']],img:AIMG+'51EASto3heL._AC_SL500_.jpg',ref:378.01},
   liquidificador:{links:[['Ver produto',AZ+'B07QK91PTZ']],img:AIMG+'71KFAoTV+hL._AC_SL500_.jpg',ref:90.86},
   pratos:{links:[['Ver produto','https://www.magazineluiza.com.br/aparelho-de-jantar-e-cha-20-pecas-biona-de-ceramica-redondo-bege-e-preto-donna/p/237797700/ud/apja/']],img:'https://a-static.mlcdn.com.br/470x352/aparelho-de-jantar-e-cha-20-pecas-biona-de-ceramica-redondo-bege-e-preto-donna/magazineluiza/237797700/c7dad91766ef458685f9e152b00c1ec4.jpg',ref:185.90},
