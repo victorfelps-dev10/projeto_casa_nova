@@ -274,7 +274,8 @@ footer p{margin:0}footer p:last-child{margin-left:auto}
 <footer><span class="mark">CN</span><p>Minha casa nova</p><p>Ao reservar ou registrar um Pix, seu nome fica visível só para mim.</p></footer>
 
 <style>
-dialog.dlg{border:0;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 24px 80px rgba(25,36,29,.24)}
+html.travado,html.travado body{overflow:hidden;overscroll-behavior:none}
+dialog.dlg{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:0;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 24px 80px rgba(25,36,29,.24)}
 dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
 .dlg form{position:relative;padding:48px}
 .dlg .x{position:absolute;top:14px;right:18px;width:44px;height:44px;border:0;background:transparent;color:var(--blue);font-size:30px;font-weight:300;line-height:1}
@@ -294,6 +295,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
 #dlgQr{width:180px;min-height:60px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute)}#dlgQr img,#dlgQr canvas{width:180px!important;height:180px!important}
 .dqr small{font-size:12px;color:var(--mute);text-align:center}
 .dlg .erro{color:#c2361b}
+.pix-valor{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}.pix-valor span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}.pix-valor strong{font:600 34px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.03em}.pix-valor small{font-size:12px;color:var(--mute)}
 #dlgAviso .primary{width:100%;margin-top:6px;text-decoration:none}.act .aviso-grupo{color:#128c4a;border-color:#128c4a}
 .volt{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:12px;font-weight:600;color:var(--ink)}.dlg .volt{margin:0 0 10px}.volt[hidden]{display:none}
 .dlg .copy .primary{width:auto;margin:0;flex:none}.dlg .copy{width:100%}
@@ -310,7 +312,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
     <p class="sub" id="dlgTexto">Como você prefere presentear? Ao confirmar, o item some da lista para os outros convidados.</p>
     <div class="opts" role="radiogroup" aria-label="Forma de presentear">
       <button type="button" class="opt" role="radio" data-modo="online" aria-checked="true"><b>Comprar online</b><span>Você compra e envia o produto</span></button>
-      <button type="button" class="opt" role="radio" data-modo="pix" aria-checked="false"><b>Dar o valor em Pix</b><span>Eu compro com o seu Pix</span></button>
+      <button type="button" class="opt" role="radio" data-modo="pix" aria-checked="false"><b>Dar o valor em Pix</b><span id="optPixValor">Eu compro com o seu Pix</span></button>
     </div>
     <div class="panel" id="modoOnline">
       <p class="ref" id="dlgRef"></p>
@@ -318,7 +320,8 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
       <div class="buy" id="dlgLinks"></div>
     </div>
     <div class="panel" id="modoPix" hidden>
-      <div class="field"><label for="dlgValor">Valor do Pix (mínimo R$ 100,00)</label><input id="dlgValor" inputmode="decimal"><small class="erro" id="dlgValorErro" role="alert"></small></div>
+      <div class="pix-valor"><span>Valor do presente</span><strong id="dlgPixValor">R$ 100,00</strong><small id="dlgPixBase"></small></div>
+      <div class="field"><label for="dlgValor">Quer mudar o valor? (mínimo R$ 100,00)</label><input id="dlgValor" inputmode="decimal"><small class="erro" id="dlgValorErro" role="alert"></small></div>
       <div class="dqr"><div id="dlgQr"></div><div class="copy"><input id="dlgPixCode" readonly aria-label="Pix copia e cola"><button class="primary" type="button" id="dlgCopiar">Copiar</button></div><small id="dlgPixInfo"></small></div>
     </div>
     <div class="field"><label for="dlgNome">Seu nome</label><input id="dlgNome" maxlength="80" autocomplete="name" placeholder="Digite seu nome" required></div>
@@ -341,7 +344,7 @@ dialog.dlg::backdrop{background:rgba(24,35,29,.58);backdrop-filter:blur(4px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="config.js?v=20261209e"></script>
-<script src="app.js?v=20261209e"></script>
+<script src="config.js?v=20261209f"></script>
+<script src="app.js?v=20261209f"></script>
 </body>
 </html>

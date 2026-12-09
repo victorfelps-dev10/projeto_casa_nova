@@ -166,6 +166,10 @@ document.addEventListener('click',async e=>{
     try{await rpc('admin_liberar',{p_admin:adminCode,p_item:id});toast('Item liberado.');await carregar()}catch(err){b.disabled=false;toast('Não foi possível liberar agora.')}
   }
 });
+/* ---------- Janelas: trava a rolagem da página de fundo ---------- */
+function abrirModal(d){d.showModal();document.documentElement.classList.add('travado');d.scrollTop=0}
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.documentElement.classList.remove('travado')}));
+
 /* ---------- Aviso no grupo do WhatsApp (enviado pelo próprio convidado) ---------- */
 function linkConvidado(){const c=owner?codigoConvidado:codigo;return c?location.origin+location.pathname+'#c='+c:''}
 function msgGrupo(id){
@@ -179,7 +183,7 @@ const waLink=t=>'https://wa.me/?text='+encodeURIComponent(t);
 function abrirAviso(id){
   $('avisoTitulo').textContent='Obrigado! '+ITEM[id].nome+' é seu.';
   $('avisoTexto').value=msgGrupo(id);$('avisoWhats').href=waLink($('avisoTexto').value);
-  $('dlgAviso').showModal();
+  abrirModal($('dlgAviso'));
 }
 $('avisoTexto').addEventListener('input',()=>{$('avisoWhats').href=waLink($('avisoTexto').value)});
 $('avisoWhats').addEventListener('click',()=>setTimeout(()=>$('dlgAviso').close(),300));
@@ -196,7 +200,10 @@ function abrirReserva(id){
   $('dlgVolt').hidden=!V220.has(id);
   dlgValor=valorSugerido(id);$('dlgValor').value=dlgValor.toFixed(2).replace('.',',');$('dlgValorErro').textContent='';
   $('dlgNome').value=store.get('nome','');$('dlgRecado').value='';
-  setModo('online');$('dlg').showModal();
+  const pr2=prod(id);
+  $('optPixValor').textContent=brl(valorSugerido(id))+' pelo Pix';
+  $('dlgPixBase').textContent=pr2.ref?(pr2.ref<MIN_PIX?'Preço do item: '+brl(pr2.ref)+'. O valor mínimo do Pix é '+brl(MIN_PIX)+'.':'Baseado no preço do item ('+brl(pr2.ref)+').'):'Valor mínimo do Pix.';
+  setModo('online');abrirModal($('dlg'));
 }
 function setModo(m){
   modo=m;document.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-checked',o.dataset.modo===m));
@@ -211,6 +218,7 @@ $('dlgValor').addEventListener('input',()=>{
   $('dlgValorErro').textContent=dlgValor?'':'O valor mínimo é '+brl(MIN_PIX)+'.';dlgPixRender();
 });
 function dlgPixRender(){
+  $('dlgPixValor').textContent=dlgValor?brl(dlgValor):'—';
   const chave=String(cfg.pix_chave||'').trim();
   if(!chave){$('dlgQr').textContent='A chave Pix ainda não foi cadastrada.';$('dlgPixCode').value='';$('dlgCopiar').disabled=true;$('dlgPixInfo').textContent='';dqr=null;return}
   if(!dlgValor){$('dlgQr').textContent='Digite um valor a partir de '+brl(MIN_PIX)+'.';$('dlgPixCode').value='';$('dlgCopiar').disabled=true;dqr=null;return}
