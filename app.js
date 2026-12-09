@@ -8,7 +8,7 @@ const ROOMS=[
   ['potes','Conjunto de potes herméticos','12 potes em acrílico, empilháveis'],['frigideira','Kit de frigideiras','Tramontina, frigideira + tapioqueira'],
   ['talheres','Faqueiro','Tramontina Búzios, 24 peças'],
   ['facas','Facas e tábua de corte','6 facas inox + tábua'],
-  ['utensilios','Utensílios e panos de prato','Kit 12 peças em silicone + panos'],['cafeteira','Cafeteira elétrica','Britânia, 18 cafezinhos'],['sanduicheira','Sanduicheira','Mondial Master Grill Inox']]},
+  ['utensilios','Utensílios e panos de prato','Kit 12 peças em silicone + panos'],['cafeteira','Cafeteira elétrica','Britânia, 18 cafezinhos'],['sanduicheira','Sanduicheira','Mondial Master Grill Inox'],['microondas','Micro-ondas','Philco 20 L espelhado (PMO24S)']]},
  {id:'sala',nome:'Sala',itens:[
   ['tapete-sala','Tapete para sala',''],['ventilador','Ventilador de coluna','Britânia BVC31A, 30 cm, 220V'],['rack','Rack ou painel de TV',''],
   ['cortina-sala','Cortina',''],['luminaria','Luminária','']]},
@@ -26,6 +26,7 @@ const ROOMS=[
 const ML='https://www.mercadolivre.com.br/',LS='https://lista.mercadolivre.com.br/',IMG='https://http2.mlstatic.com/D_NQ_NP_';
 const AZ='https://www.amazon.com.br/dp/',AIMG='https://m.media-amazon.com/images/I/';
 const PROD={
+  microondas:{links:[['Ver produto',ML+'micro-ondas-philco-20l-espelhado-limpa-facil-pmo24s-127v/p/MLB77211458?pdp_filters=item_id%3AMLB7540426040']],img:'img/microondas.png'},
   'espelho-quarto':{links:[['Ver produto','https://produto.mercadolivre.com.br/MLB-5396727518-espelho-orgnico-decorativo-retangular-150x50-corpo-inteiro-_JM']],img:IMG+'923806-MLB114212133371_072026-O-espelho-orgnico-decorativo-retangular-150x50-corpo-inteiro.webp',ref:229.90},
   'espelho-banheiro':{links:[['Ver produto','https://www.magazineluiza.com.br/espelho-redondo-decorativo-adnet-grande-de-parede-couro-60cm-50cm-40cm-30cm-20cm-sala-quarto-banheiro-hall-penteadeira-eddias/p/kedk26c0e3/de/elde/?seller_id=eddiashome1']],img:'https://a-static.mlcdn.com.br/470x352/espelho-redondo-decorativo-adnet-grande-de-parede-couro-60cm-50cm-40cm-30cm-20cm-sala-quarto-banheiro-hall-penteadeira-eddias/eddiashome1/ed000124/b36bf5a6c47f6e650ef54d6057a51d0f.jpeg',ref:69.83},
   sanduicheira:{links:[['Ver produto','https://shopee.com.br/product/1617519379/23194639347']],img:'img/sanduicheira.jpg'},
@@ -60,7 +61,7 @@ const PROD={
   tabua:{links:[['Ver opções',LS+'tabua-de-passar']],img:'https://http2.mlstatic.com/D_NQ_2X_882788-MLB119668978178_112026-OO.webp'}
 };
 // Eletroportáteis: a casa é 220V
-const V220=new Set(['sanduicheira','airfryer','liquidificador','cafeteira','ventilador','aspirador','ferro']);
+const V220=new Set(['microondas','sanduicheira','airfryer','liquidificador','cafeteira','ventilador','aspirador','ferro']);
 const VALS=[100,150,200,300];
 const MIN_PIX=100; // valor mínimo do Pix, em reais
 const prod=id=>PROD[id]||{links:[['Ver opções',LS+encodeURIComponent(ITEM[id].nome.toLowerCase().replace(/\s+/g,'-'))]]};
