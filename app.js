@@ -26,7 +26,7 @@ const ROOMS=[
 const ML='https://www.mercadolivre.com.br/',LS='https://lista.mercadolivre.com.br/',IMG='https://http2.mlstatic.com/D_NQ_NP_';
 const AZ='https://www.amazon.com.br/dp/',AIMG='https://m.media-amazon.com/images/I/';
 const PROD={
-  microondas:{links:[['Ver produto',ML+'micro-ondas-philco-20l-espelhado-limpa-facil-pmo24s-127v/p/MLB77211458?pdp_filters=item_id%3AMLB7540426040']],img:'img/microondas.png'},
+  microondas:{pix:500,links:[['Ver produto',ML+'micro-ondas-philco-20l-espelhado-limpa-facil-pmo24s-127v/p/MLB77211458?pdp_filters=item_id%3AMLB7540426040']],img:'img/microondas.png'},
   'espelho-quarto':{links:[['Ver produto','https://produto.mercadolivre.com.br/MLB-5396727518-espelho-orgnico-decorativo-retangular-150x50-corpo-inteiro-_JM']],img:IMG+'923806-MLB114212133371_072026-O-espelho-orgnico-decorativo-retangular-150x50-corpo-inteiro.webp',ref:229.90},
   'espelho-banheiro':{links:[['Ver produto','https://www.magazineluiza.com.br/espelho-redondo-decorativo-adnet-grande-de-parede-couro-60cm-50cm-40cm-30cm-20cm-sala-quarto-banheiro-hall-penteadeira-eddias/p/kedk26c0e3/de/elde/?seller_id=eddiashome1']],img:'https://a-static.mlcdn.com.br/470x352/espelho-redondo-decorativo-adnet-grande-de-parede-couro-60cm-50cm-40cm-30cm-20cm-sala-quarto-banheiro-hall-penteadeira-eddias/eddiashome1/ed000124/b36bf5a6c47f6e650ef54d6057a51d0f.jpeg',ref:69.83},
   sanduicheira:{links:[['Ver produto','https://shopee.com.br/product/1617519379/23194639347']],img:'img/sanduicheira.jpg'},
@@ -65,7 +65,8 @@ const V220=new Set(['microondas','sanduicheira','airfryer','liquidificador','caf
 const VALS=[100,150,200,300];
 const MIN_PIX=100; // valor mínimo do Pix, em reais
 const prod=id=>PROD[id]||{links:[['Ver opções',LS+encodeURIComponent(ITEM[id].nome.toLowerCase().replace(/\s+/g,'-'))]]};
-const valorSugerido=id=>Math.max(MIN_PIX,Math.ceil(prod(id).ref||0));
+// pix: valor fixo sugerido no Pix para o item (sobrepõe o preço de referência)
+const valorSugerido=id=>Math.max(MIN_PIX,prod(id).pix||Math.ceil(prod(id).ref||0));
 const linksHTML=id=>prod(id).links.filter(([,u])=>/^https:\/\//.test(u)).map(([r,u])=>`<a class="link" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(r)} ${ARROW}</a>`).join('');
 
 /* ======================= Utilidades ======================= */
@@ -111,7 +112,7 @@ const ST={
   meu:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2.5 10.3 2.5 6.3A2.8 2.8 0 0 1 8 5a2.8 2.8 0 0 1 5.5 1.3c0 4-5.5 7.2-5.5 7.2Z"/></svg>'};
 const ARROW_L='<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>';
 $('filtros').innerHTML=[{id:'todos',nome:'Todos'},...ROOMS].map(r=>`<button class="chip" data-f="${r.id}" aria-pressed="${r.id==='todos'}">${r.nome}</button>`).join('');
-$('secoes').innerHTML=ROOMS.map((r,i)=>`<section class="sec" id="sec-${r.id}"><div class="sec-t"><div><h3 class="display">${r.nome}</h3><span class="count" id="s-${r.id}"></span></div><div class="nav"><button class="navb" data-scroll="-1" data-room="${r.id}" aria-label="Itens anteriores de ${r.nome}">${ARROW_L}</button><button class="navb" data-scroll="1" data-room="${r.id}" aria-label="Próximos itens de ${r.nome}">${ARROW}</button></div></div><div class="row" id="row-${r.id}" tabindex="0" aria-label="Itens de ${r.nome}">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div class="top"><span class="num">${String(++num).padStart(2,'0')}</span><span class="st"></span></div>${prod(id).img?`<div class="ph"><img src="${esc(prod(id).img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg>${prod(id).links[0][0]==='Ver opções'?'<span class="ilus">Imagem ilustrativa</span>':''}</div>`:`<div class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div>`}<h4>${esc(n)}</h4>${d?`<p>${esc(d)}</p>`:''}${prod(id).ref?`<p class="ref">Referência: ${brl(prod(id).ref)}</p>`:''}${V220.has(id)?'<p class="volt"><span class="tag">220V</span> Escolha a versão 220V</p>':''}<div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Não encontramos nenhum presente com esse nome.</p>';
+$('secoes').innerHTML=ROOMS.map((r,i)=>`<section class="sec" id="sec-${r.id}"><div class="sec-t"><div><h3 class="display">${r.nome}</h3><span class="count" id="s-${r.id}"></span></div><div class="nav"><button class="navb" data-scroll="-1" data-room="${r.id}" aria-label="Itens anteriores de ${r.nome}">${ARROW_L}</button><button class="navb" data-scroll="1" data-room="${r.id}" aria-label="Próximos itens de ${r.nome}">${ARROW}</button></div></div><div class="row" id="row-${r.id}" tabindex="0" aria-label="Itens de ${r.nome}">${r.itens.map(([id,n,d])=>`<article class="item" data-id="${id}"><div class="top"><span class="num">${String(++num).padStart(2,'0')}</span><span class="st"></span></div>${prod(id).img?`<div class="ph"><img src="${esc(prod(id).img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg>${prod(id).links[0][0]==='Ver opções'?'<span class="ilus">Imagem ilustrativa</span>':''}</div>`:`<div class="ico"><svg viewBox="0 0 36 36" aria-hidden="true">${ICON[r.id]}</svg></div>`}<h4>${esc(n)}</h4>${d?`<p>${esc(d)}</p>`:''}${V220.has(id)?'<p class="volt"><span class="tag">220V</span> Escolha a versão 220V</p>':''}<div class="who"></div><div class="act"></div></article>`).join('')}</div></section>`).join('')+'<p class="empty" id="vazio" hidden>Não encontramos nenhum presente com esse nome.</p>';
 function filtrar(f){filtro=f;document.querySelectorAll('#filtros .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));render()}
 $('filtros').addEventListener('click',e=>{const c=e.target.closest('[data-f]');if(c)filtrar(c.dataset.f)});
 $('plan').addEventListener('click',e=>{const b=e.target.closest('.room');if(!b)return;filtrar(b.dataset.room);$('lista').scrollIntoView({behavior:'smooth'})});
@@ -202,7 +203,7 @@ function abrirReserva(id){
   $('dlgNome').value=store.get('nome','');$('dlgRecado').value='';
   const pr2=prod(id);
   $('optPixValor').textContent=brl(valorSugerido(id))+' pelo Pix';
-  $('dlgPixBase').textContent=pr2.ref?(pr2.ref<MIN_PIX?'Preço do item: '+brl(pr2.ref)+'. O valor mínimo do Pix é '+brl(MIN_PIX)+'.':'Baseado no preço do item ('+brl(pr2.ref)+').'):'Valor mínimo do Pix.';
+  $('dlgPixBase').textContent=pr2.pix?'Valor sugerido para este presente.':pr2.ref?(pr2.ref<MIN_PIX?'Preço do item: '+brl(pr2.ref)+'. O valor mínimo do Pix é '+brl(MIN_PIX)+'.':'Baseado no preço do item ('+brl(pr2.ref)+').'):'Valor mínimo do Pix.';
   setModo('online');abrirModal($('dlg'));
 }
 function setModo(m){
