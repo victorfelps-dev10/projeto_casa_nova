@@ -8,7 +8,7 @@ const ROOMS=[
   ['potes','Conjunto de potes herméticos','12 potes em acrílico, empilháveis'],['frigideira','Kit de frigideiras','Tramontina, frigideira + tapioqueira'],
   ['talheres','Faqueiro','Tramontina Búzios, 24 peças'],
   ['facas','Facas e tábua de corte','6 facas inox + tábua'],
-  ['utensilios','Utensílios e panos de prato','Kit 12 peças em silicone + panos'],['cafeteira','Cafeteira elétrica','Britânia, 18 cafezinhos'],['sanduicheira','Sanduicheira','Mondial Master Grill Inox'],['microondas','Micro-ondas','Philco 20 L espelhado (PMO24S)']]},
+  ['utensilios','Kit de utensílios','12 peças em silicone com suporte'],['cafeteira','Cafeteira elétrica','Britânia, 18 cafezinhos'],['sanduicheira','Sanduicheira','Mondial Master Grill Inox'],['microondas','Micro-ondas','Philco 20 L espelhado (PMO24S)']]},
  {id:'sala',nome:'Sala',itens:[
   ['tapete-sala','Tapete para sala',''],['ventilador','Ventilador de coluna','Britânia BVC31A, 30 cm, 220V'],['rack','Rack ou painel de TV',''],
   ['cortina-sala','Cortina',''],['luminaria','Luminária','']]},
@@ -38,7 +38,7 @@ const PROD={
   frigideira:{links:[['Ver produto',ML+'jogo-frigideira-tapioqueira-tramontina-antiaderente-sem-oleo/up/MLBU2331575398?pdp_filters=item_id%3AMLB3724102353']],img:IMG+'969141-MLB76819715171_062024-O-jogo-frigideira-tapioqueira-tramontina-antiaderente-sem-oleo.webp',ref:71.39},
   talheres:{links:[['Ver produto',ML+'faqueiro-tramontina-buzios-em-aco-inox-com-detalhe-24-pecas/p/MLB37988695?pdp_filters=item_id%3AMLB5473388419']],img:IMG+'822867-MLA117685125566_102026-O.webp',ref:69.75},
   facas:{links:[['Ver produto',ML+'kit-com-tabua-de-corte-polietileno-e-6-facas-de-aco-inox/up/MLBU3455256976']],img:IMG+'714178-MLB93287920070_092025-O-kit-com-tabua-de-corte-polietileno-e-6-facas-de-aco-inox.webp'},
-  utensilios:{links:[['Utensílios',AZ+'B0GZ8DHV31'],['Panos de prato',ML+'jogo-4-panos-de-prato-floral-para-louca/p/MLB2072913759']],img:AIMG+'51Zycpf4ejL._AC_SL500_.jpg',ref:76.13},
+  utensilios:{links:[['Ver produto',AZ+'B0GZ8DHV31']],img:AIMG+'51Zycpf4ejL._AC_SL500_.jpg',ref:76.13},
   cafeteira:{links:[['Ver produto',AZ+'B0CWLN6BQF']],img:AIMG+'515I8adwatL._AC_SL500_.jpg',ref:98.99},
   'tapete-sala':{links:[['Ver opções',LS+'tapete-para-sala']],img:'https://http2.mlstatic.com/D_Q_NP_2X_791324-MLA108503973845_032026-E.webp'},
   ventilador:{links:[['Ver produto',AZ+'B0FSFVSDFY']],img:'img/ventilador.png'},
