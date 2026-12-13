@@ -45,7 +45,7 @@ const PROD={
   rack:{links:[['Ver opções',LS+'rack-com-painel']],img:'https://http2.mlstatic.com/D_NQ_2X_676748-MLB121470204307_112026-OO.webp'},
   'cortina-sala':{links:[['Ver opções',LS+'cortinas-sala']],img:'https://http2.mlstatic.com/D_NQ_728960-MLB54668605176_032023-V.webp'},
   luminaria:{links:[['Ver opções',LS+'luminarias-sala']],img:'https://http2.mlstatic.com/D_Q_NP_2X_642862-MLB114399449596_082026-E.webp'},
-  lencol:{links:[['Ver opções',LS+'jogo-de-cama-casal']],img:'https://http2.mlstatic.com/D_NQ_2X_846846-MLB117954451652_102026-OO.webp'},
+  lencol:{links:[['Ver produto',AZ+'B0BNNMPX5S']]},
   edredom:{links:[['Ver produto',ML+'edredom-amazon-basics-queen-refrescante-rosa/p/MLB2116637585']],img:IMG+'876186-CBT116335528956_092026-O.webp',ref:478.17},
   travesseiros:{links:[['Ver opções',LS+'kit-travesseiros']],img:'https://http2.mlstatic.com/D_NQ_2X_774639-MLA100083759943_122025-OO.webp'},
   'cortina-quarto':{links:[['Cortina blackout','https://produto.mercadolivre.com.br/MLB-6937812500-cortinas-amazon-basics-100-blackout-132x213cm-bege-2-pain-_JM'],['Cabides',LS+'kit-cabides']],img:IMG+'685132-CBT113050655267_062026-O-cortinas-amazon-basics-100-blackout-132x213cm-bege-2-pain.webp',ref:321.40},
