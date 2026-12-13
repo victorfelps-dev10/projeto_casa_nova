@@ -47,7 +47,7 @@ const PROD={
   luminaria:{links:[['Ver opções',LS+'luminarias-sala']],img:'https://http2.mlstatic.com/D_Q_NP_2X_642862-MLB114399449596_082026-E.webp'},
   lencol:{links:[['Ver produto',AZ+'B0BNNMPX5S']],img:'img/jogo-de-cama.jpg',ref:119},
   edredom:{links:[['Ver produto','https://meli.la/25RSDKs']],img:'img/edredom.jpg',ref:129},
-  travesseiros:{links:[['Ver produto',AZ+'B07QY483NC']],img:'img/travesseiro.jpg'},
+  travesseiros:{links:[['Ver produto',AZ+'B07QY483NC']],img:'img/travesseiro.jpg',ref:98},
   'cortina-quarto':{links:[['Cortina blackout','https://produto.mercadolivre.com.br/MLB-6937812500-cortinas-amazon-basics-100-blackout-132x213cm-bege-2-pain-_JM'],['Cabides',LS+'kit-cabides']],img:IMG+'685132-CBT113050655267_062026-O-cortinas-amazon-basics-100-blackout-132x213cm-bege-2-pain.webp',ref:321.40},
   cabeceira:{links:[['Ver produto',ML+'mesa-de-cabeceira-nicho-e-gaveta-criado-mud-quarto-sala-pintura-uv-texturizada-cinamomo/p/MLB68296397?pdp_filters=item_id%3AMLB6639523334']],img:IMG+'770942-MLA109706950460_042026-O.webp',ref:78.90},
   'toalhas-banho':{links:[['Ver opções',LS+'jogo-de-toalha']],img:'https://http2.mlstatic.com/D_NQ_2X_641223-MLB121780552295_112026-OO.webp'},
